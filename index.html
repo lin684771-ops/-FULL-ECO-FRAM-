@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好楓戶農家 Full Eco-Farm</title>
+<style>
+/* 以 1920px 設計稿為基準，尺寸全部換算成 vw（1vw = 19.2px） */
+:root{--g:#4a6b34;--g-light:#5d7c47;--cream:#fffdf7;--yellow:#f5d04f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--g);overflow-x:hidden}
+img{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ===== header ===== */
+header{height:0}
+/* 導覽列無底色；logo／預約導覽／選單鈕依背景明暗（body.dark）自動切換配色 */
+.logo{position:fixed;left:1.6vw;top:.25vw;z-index:200;display:flex;align-items:center;gap:1vw;height:4.9vw;padding:0 1.4vw 0 .8vw;border-radius:1.2vw;color:var(--g);transition:color .3s,background .3s,backdrop-filter .3s}
+body.dark .logo{color:#fff}
+/* 離開頁首後加半透明底，避免與內容文字重疊而看不清楚 */
+body.scrolled .logo{background:rgba(255,253,247,.9);-webkit-backdrop-filter:blur(.6vw);backdrop-filter:blur(.6vw);box-shadow:0 .2vw .8vw rgba(0,0,0,.18)}
+body.scrolled.dark .logo{background:rgba(74,107,52,.92)}
+.menu-btn{--ic:#fff;position:fixed;left:50%;top:0;z-index:200;display:flex;align-items:center;justify-content:center;width:8vw;height:3.8vw;margin-left:-4vw;padding:0;border:0;border-radius:0 0 4vw 4vw;background:var(--g);color:#fff;font-size:0;cursor:pointer;transition:height .25s,box-shadow .3s,background .3s}
+body.dark .menu-btn{--ic:var(--g);background:var(--cream)}
+.menu-btn:hover{height:4.6vw;box-shadow:0 .3vw 1vw rgba(0,0,0,.3)}
+.cta{position:fixed;right:3vw;top:1.1vw;z-index:200;display:flex;align-items:center;gap:.7vw;height:3.2vw;padding:0 1.5vw;border-radius:.6vw;background:var(--g);color:var(--yellow);font-size:1.5vw;font-weight:700;letter-spacing:.05em;box-shadow:0 .2vw 0 rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s,background .3s,color .3s}
+body.dark .cta{background:var(--yellow);color:var(--g)}
+.cta img{width:2.6vw;filter:brightness(0) invert(84%) sepia(52%) saturate(900%) hue-rotate(344deg) brightness(101%);transition:filter .3s}
+body.dark .cta img{filter:none}
+.cta:hover{transform:translateY(-.2vw);box-shadow:0 .5vw .9vw rgba(0,0,0,.28)}
+.burger{position:relative;width:1.9vw;height:1.3vw;margin-top:-.4vw}
+.burger i{position:absolute;left:0;width:100%;height:.18vw;border-radius:.1vw;background:var(--ic);transition:transform .3s,opacity .2s,top .3s,background .3s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:.56vw}.burger i:nth-child(3){top:1.12vw}
+.menu-btn[aria-expanded=true] .burger i:nth-child(1){top:.56vw;transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] .burger i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] .burger i:nth-child(3){top:.56vw;transform:rotate(-45deg)}
+.menu-btn:focus-visible,nav a:focus-visible{outline:.15vw solid #fff;outline-offset:.2vw}
+.logo img{height:3.9vw;border-radius:50%;transition:box-shadow .3s}
+body.dark .logo img{box-shadow:0 0 0 .14vw rgba(255,253,247,.9)}
+.logo b{display:block;font-size:2.1vw;letter-spacing:.12em;line-height:1.1;font-weight:700}
+.logo small{display:block;font-size:.75vw;font-weight:700;letter-spacing:.02em;margin-top:.3vw;margin-left:1.2vw}
+nav{position:fixed;left:50%;margin-left:-11vw;top:4.6vw;z-index:190;width:22vw;display:flex;flex-direction:column;gap:1.6vw;padding:2.4vw 2.4vw 2.6vw;border-radius:1.4vw;background:var(--g);color:#fff;font-size:1.7vw;box-shadow:0 .6vw 2vw rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(-1vw) scale(.97);transform-origin:top center;text-align:center;transition:opacity .25s,transform .25s,visibility .25s}
+nav.open{opacity:1;visibility:visible;transform:none}
+nav a{position:relative;align-self:center;padding-bottom:.4vw;margin-top:.6vw}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.2vw;border-radius:.2vw;background:#fff;transform:scaleX(0);transform-origin:center;transition:transform .3s}
+nav a::before{content:"";position:absolute;left:50%;top:-.9vw;width:.5vw;height:.6vw;border-radius:50%;background:#fff;transform:translateX(-50%) scale(0);transition:transform .3s}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+nav a:hover::before,nav a:focus-visible::before{transform:translateX(-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){nav,.burger i{transition:none}}
+
+/* ===== 滑鼠追蹤 ===== */
+
+/* ===== hero ===== */
+/* 主視覺往下多捲一段，直到「好楓戶農家」浮水印到畫面正中央才定格，下一頁再浮上來 */
+.hero{--hh:75.4vw;--wo:7.3vw;--ext:max(0px,calc(50vh - var(--wo)));position:sticky;top:min(0px,calc(50vh - var(--hh) + var(--wo)));z-index:0;height:calc(var(--hh) + var(--ext));color:#fff;overflow:hidden}
+.hero .bg{position:absolute;left:0;top:0;width:100%;height:var(--hh);background:url("img/主視覺pro.png") center/cover no-repeat;transform-origin:75% 0;will-change:transform;pointer-events:none}
+.slide{position:absolute;left:0;top:0;width:50vw;height:100%;opacity:0;visibility:hidden;transform:translateY(.8vw);transition:opacity .6s,transform .6s,visibility .6s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide h1{position:absolute;left:3.5vw;top:25.6vw;font-size:5.3vw;font-weight:700;letter-spacing:.02em;line-height:1.2;text-shadow:0 .15vw .3vw rgba(0,0,0,.35),0 .3vw 1.2vw rgba(0,0,0,.4)}
+.slide p{position:absolute;left:4.1vw;top:33.2vw;width:43.6vw;font-size:1.67vw;line-height:2.05vw;font-weight:500;text-shadow:0 .1vw .25vw rgba(0,0,0,.45),0 .2vw 1vw rgba(0,0,0,.45)}
+.dots{position:absolute;left:46.8vw;top:47vw;display:flex;gap:.7vw;z-index:2}
+.dots button{width:1.5vw;height:1.5vw;border-radius:50%;border:.15vw solid #fff;background:transparent;cursor:pointer;padding:0;transition:background .3s}
+.dots button.on{background:#fff}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.hero .slide,.hero .dots,.hero .social{margin-top:5.4vw}
+.social{position:absolute;right:3.4vw;top:22.3vw;display:flex;flex-direction:column;gap:1.8vw}
+.social a{width:4.2vw;height:4.2vw;border-radius:50%;filter:drop-shadow(0 .2vw .4vw rgba(0,0,0,.25));transition:transform .2s}
+.social a:hover{transform:scale(1.08)}
+.social img{width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:#1d2e12;opacity:calc(var(--p,0)*.5);pointer-events:none}
+.hero~*{position:relative;z-index:1}
+.visit{box-shadow:0 -1.5vw 3vw rgba(0,0,0,.18)}
+/* 老鷹銜著參觀資訊頁從下方升起 */
+.visit .lift{position:absolute;left:50%;top:-9.7vw;width:17vw;z-index:3;transform:translate(-50%,0);pointer-events:none;filter:drop-shadow(0 .6vw 1vw rgba(0,0,0,.3));will-change:transform}
+.watermark{position:absolute;left:2.5vw;right:2.5vw;top:calc(var(--hh) - 13.6vw);display:flex;justify-content:space-between;font-size:12.6vw;font-weight:900;line-height:1;color:rgba(255,255,255,.5);text-shadow:0 0 1.2vw rgba(120,90,0,.28);pointer-events:none}
+
+/* ===== 參觀資訊 ===== */
+.visit{display:grid;grid-template-columns:1fr 1fr;height:56.25vw;background:var(--g);color:#fff}
+
+/* ===== 參考 farmminerals：參觀資訊被友善農業蓋過，內容以遮罩逐字／逐行浮出，分隔線由左畫開 ===== */
+.mk{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.mk>i{display:inline-block;font-style:normal;transform:translateY(112%);transition:transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*1s)}
+.in .mk>i{transform:none}
+.visit li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.1vw;background:repeating-linear-gradient(90deg,#d8c34f 0 .22vw,transparent .22vw .46vw);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*1s)}
+.visit.in li::after{transform:none}
+.visit li b,.visit li span{transform:translateY(140%);transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*1s + .1s)}
+.visit.in li b,.visit.in li span{transform:none}
+.visit .photo{transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.friendly .item p,.friendly .lead,.friendly .eyebrow,.friendly .item .n{opacity:0;transform:translateY(2.2vw);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*1s)}
+.friendly.in .item p,.friendly.in .lead,.friendly.in .eyebrow,.friendly.in .item .n{opacity:1;transform:none}
+.friendly .photo{clip-path:inset(0 calc(100% - 1.1vw) 0 0);transition:clip-path 1.25s cubic-bezier(.76,0,.18,1) .15s}
+.friendly.in .photo{clip-path:inset(0)}
+@media (prefers-reduced-motion:reduce){.mk>i,.visit li b,.visit li span{transform:none;transition:none}.visit li::after{transform:none;transition:none}.friendly .words p{opacity:1;transform:none;transition:none}.friendly .photo{clip-path:none;transition:none}}
+.visit .photo{position:relative;background:url("img/IMG_20261002_102157.jpg") center 55%/cover}
+.visit .photo span{position:absolute;left:0;right:0;top:25.5vw;text-align:center;font-size:3.1vw;font-weight:500;letter-spacing:.35em;text-shadow:0 0 .4vw rgba(0,0,0,.3)}
+.learn{position:absolute;left:13.6vw;bottom:2.5vw;width:22.7vw;height:6.1vw;border-radius:1.8vw;display:flex;align-items:center;justify-content:center;gap:1vw;overflow:hidden;isolation:isolate;background:var(--yellow);color:var(--g);font-size:2vw;font-weight:800;letter-spacing:.12em;box-shadow:0 .3vw 0 #c9a82a,0 .8vw 1.4vw rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,color .3s}
+.learn b{font-weight:inherit;position:relative;z-index:1}
+.learn svg{width:2.2vw;height:2.2vw;position:relative;z-index:1;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.learn::before{content:"";position:absolute;inset:0;z-index:0;background:var(--g);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.learn:hover,.learn:focus-visible{color:var(--yellow);transform:translateY(-.3vw);box-shadow:0 .6vw 0 #c9a82a,0 1.2vw 1.8vw rgba(0,0,0,.3);outline:none}
+.learn:hover::before,.learn:focus-visible::before{transform:none}
+.learn:hover svg,.learn:focus-visible svg{transform:translateX(.6vw)}
+.learn:active{transform:translateY(.2vw);box-shadow:0 .1vw 0 #c9a82a,0 .3vw .6vw rgba(0,0,0,.25)}
+.visit .info{padding:3vw 0 0 2.3vw;position:relative;display:flex;flex-direction:column}
+.visit .info .learn{position:relative;left:-1.15vw;bottom:auto;align-self:center;flex:none;margin:auto 0}
+.visit .photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.visit .vmute{position:absolute;right:1.2vw;bottom:1.2vw;width:3.4vw;height:3.4vw;min-width:34px;min-height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.5vw;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s}
+.visit .vmute:hover{background:rgba(0,0,0,.7)}
+.visit h2{font-size:6.3vw;font-weight:800;line-height:1.2;color:var(--g-light);font-family:Inter,"Noto Sans TC",Arial,sans-serif;letter-spacing:-.01em}
+.visit ul{list-style:none;margin-top:2vw}
+.visit li{position:relative;overflow:hidden;height:7.3vw;margin-right:2.5vw;display:flex;justify-content:space-between;align-items:center;padding-top:.5vw}
+.visit li:last-child{margin-top:0}
+.visit li b{font-size:3.1vw;font-weight:400;letter-spacing:.02em}
+.visit li span{font-size:1.55vw;margin-right:-.4vw;white-space:nowrap}
+
+/* ===== 友善農業 ===== */
+.friendly{display:grid;grid-template-columns:1fr 1fr;height:56.25vw;background:var(--g);color:#fff}
+.friendly .photo{position:relative;background:url("img/稻田.png") center/cover}
+.friendly .words{padding:6vw 3.4vw 0;display:flex;flex-direction:column}
+.friendly .eyebrow{font-size:1.2vw;font-weight:700;letter-spacing:.35em;color:var(--yellow);opacity:.9}
+.friendly h2{font-size:6.2vw;font-weight:800;letter-spacing:.12em;color:var(--yellow);white-space:nowrap;line-height:1.25;margin-top:.4vw}
+.friendly .lead{font-size:1.9vw;font-weight:500;letter-spacing:.08em;margin-top:.6vw;color:#fff}
+.friendly .items{display:grid;grid-template-columns:1fr 1fr;column-gap:2.6vw;row-gap:2.4vw;margin-top:3.4vw}
+.friendly .item{border-top:.1vw solid rgba(255,255,255,.35);padding-top:1.3vw}
+.friendly .item .n{display:block;font-size:1.3vw;font-weight:700;letter-spacing:.2em;color:var(--yellow)}
+.friendly h3{font-size:2.5vw;font-weight:700;line-height:1.25;margin-top:.7vw;letter-spacing:.03em}
+.friendly .item p{font-size:1.4vw;line-height:2.15vw;font-weight:400;margin-top:.8vw;color:rgba(255,255,255,.92)}
+.friendly .words{position:relative}
+.friendly .words .learn{position:relative;left:auto;bottom:auto;align-self:center;flex:none;margin:auto 0}
+.swap{--sh:max(56.25vw,100vh);position:relative;height:calc(var(--sh) + 130vh)}
+.stage2{position:sticky;top:0;height:var(--sh)}
+.swap .visit,.swap .friendly{position:absolute;inset:0;height:100%}
+.friendly{will-change:clip-path}
+
+/* ===== 轉場 ===== */
+/* 米粒轉場：捲動驅動。米粒放大 → 綠色圓形擴散 → 米色圓形帶波紋擴散，進入楓樹坑漫遊 */
+.drop{height:320vh;background:var(--cream)}
+.drop .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--cream)}
+.drop .grain{width:17.7vw;will-change:transform}
+.drop .disc{position:absolute;inset:0;clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.drop .disc.g{background:var(--g)}
+.drop .disc.c{background:var(--cream)}
+.drop .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:.35vw solid rgba(255,253,247,.7);transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+
+/* ===== 活動 ===== */
+.events{position:relative;height:84.4vw;background:var(--cream);overflow:hidden}
+/* 抵達楓樹坑漫遊：內容依序浮現，並由中心擴散波紋 */
+/* 三組各自進入畫面時才浮現；每組內圖片先出現，文字稍後接著出現 */
+/* 參考影片：各元素由下往上浮起，標題最先、內文隨後、圖片最後，速度不一致 */
+.events .ev .pic,.events .ev h3,.events .ev p{opacity:0;transform:translateY(9vw);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.events .ev h3{transition-delay:0s}
+.events .ev p{transform:translateY(12vw);transition-delay:.2s}
+.events .ev .pic{transform:translateY(16vw);transition-delay:.45s}
+.events .ev.in .pic,.events .ev.in h3,.events .ev.in p{opacity:1;transform:none}
+.events .dec{position:absolute;pointer-events:none;opacity:0;transform:rotate(var(--r,0deg));transition:opacity 1.6s ease .4s;z-index:0}
+.events.in .dec{opacity:var(--o,.1);animation:sway 7s ease-in-out infinite}
+.events .d1{left:-7vw;top:50vw;width:34vw}
+.events .d2{left:66vw;top:24vw;width:38vw;animation-delay:-2s}
+.events .d3{left:-6vw;top:-7vw;width:22vw;animation-delay:-4s}
+.events .d4{left:84vw;top:64vw;width:17vw;animation-delay:-3s}
+.events .d5{left:39.5vw;top:47.5vw;width:10vw;animation-delay:-1s}
+.events .d6{left:1.5vw;top:25.6vw;width:9vw;animation-delay:-5s}
+.events .ev{z-index:1}
+@keyframes sway{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 3deg)) translateY(-.7vw)}}
+@media (prefers-reduced-motion:reduce){.events.in .dec{animation:none}}
+.ev.a .pic{background-image:url("img/IMG_6695.jpeg");background-position:center 68%}
+.ev.b .pic{background-image:url("img/79D31F35-3ECE-4020-9EFB-433E50DE4BF1.jpg");background-position:center 55%}
+.ev.c .pic{background-image:url("img/77D9D8EA-072A-4CBF-AF6B-63CF0B3DAA6C.jpg");background-position:center 40%}
+.events .wave{position:absolute;left:50%;top:14vw;width:10vw;height:10vw;margin:-5vw 0 0 -5vw;border-radius:50%;border:.3vw solid var(--g-light);opacity:0;pointer-events:none}
+.events.in .wave{animation:wave 2.4s cubic-bezier(.2,.6,.3,1) both}
+.events.in .wave:nth-of-type(2){animation-delay:.35s}.events.in .wave:nth-of-type(3){animation-delay:.7s}
+@keyframes wave{0%{transform:scale(.2);opacity:.55}100%{transform:scale(11);opacity:0}}
+@media (prefers-reduced-motion:reduce){.events .ev .pic,.events .ev h3,.events .ev p{opacity:1;transform:none;transition:none}.events.in .wave{animation:none}}
+.ev{position:absolute;left:0;right:0;height:20.3vw}
+.ev .txt{position:absolute;width:46.8vw;text-align:center}
+.ev h3{font-size:3.65vw;font-weight:400;color:var(--g-light);line-height:1.2}
+.ev p{font-size:1.56vw;line-height:2.03vw;text-align:left;margin-top:2.2vw;color:var(--g);font-weight:400}
+.ev .pic{position:absolute;width:31.5vw;height:20.3vw;background:url("img/IMG_6695.jpeg") center 70%/cover;border:1.2vw solid var(--g);border-radius:1.6vw;box-shadow:0 0 0 0 var(--g)}
+.ev.a{top:4.9vw}.ev.b{top:27.8vw}.ev.c{top:54vw}
+.ev.a .txt,.ev.c .txt{left:4.2vw}.ev.a .pic,.ev.c .pic{left:57.4vw}
+.ev.b .txt{left:43.4vw}.ev.b .pic{left:3.75vw}
+.ev.a .txt,.ev.c .txt{top:0}
+.ev.a .txt h3,.ev.c .txt h3{padding-right:.5vw}
+.ev.b .txt{top:1vw}
+.ev.c .txt{top:0}
+.ev.a .txt p,.ev.c .txt p{margin-left:0}
+.ev.c .txt{left:5.6vw}
+.ev .pic{top:0}
+.events .ev .pic{cursor:zoom-in}
+.events .ev.settled .pic{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,opacity 1s;transition-delay:0s}
+.events .ev.settled.a .pic:hover,.events .ev.settled.c .pic:hover{transform:rotate(2.2deg) scale(1.045);box-shadow:0 1.2vw 2.4vw rgba(74,107,52,.35)}
+.events .ev.settled.b .pic:hover{transform:rotate(-2.2deg) scale(1.045);box-shadow:0 1.2vw 2.4vw rgba(74,107,52,.35)}
+.pic-lb{position:fixed;inset:0;z-index:900;background:rgba(20,30,15,.82);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;cursor:zoom-out}
+.pic-lb.open{opacity:1;visibility:visible;transition:opacity .35s}
+.pic-lb img{max-width:90vw;max-height:88vh;border-radius:1.2vw;box-shadow:0 2vw 6vw rgba(0,0,0,.5);transform:scale(.94);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pic-lb.open img{transform:none}
+.pic-lb button{position:absolute;right:3vw;top:2vw;border:0;background:none;color:#fff;font-size:3.2vw;cursor:pointer;line-height:1}
+@media (hover:none){.events .ev.settled .pic:hover{transform:none}}
+@media (min-width:769px){.ev .txt,.ev.a .txt,.ev.b .txt,.ev.c .txt{top:0;height:20.3vw;display:flex;flex-direction:column;justify-content:center}.ev .txt p{margin-top:1.6vw}}
+
+/* ===== 時節日曆 ===== */
+.cal{position:relative;background:var(--cream);padding:5vw 4vw 6vw;overflow:hidden;text-align:center}
+.cal-eyebrow{font-size:1.1vw;letter-spacing:.35em;color:var(--g-light);font-weight:700}
+.cal h2{font-size:4.2vw;font-weight:800;color:var(--g);letter-spacing:.08em;line-height:1.2;margin-top:.3vw}
+.cal-sub{font-size:1.5vw;color:#6d7d5c;margin-top:.5vw;letter-spacing:.06em}
+.cal-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1vw 2.4vw;margin-top:2vw}
+.cal-legend{display:flex;gap:1.8vw;font-size:1.3vw;color:#44563a}
+.cal-legend span{display:inline-flex;align-items:center;gap:.6vw}
+.cal-legend i{width:1.5vw;height:1.5vw;border-radius:50%;display:inline-block}
+.cal-legend .b{background:#d9503a}.cal-legend .r{background:var(--yellow)}.cal-legend .o{background:transparent;border:.14vw dashed var(--g-light)}
+.cal-switch{display:inline-flex;align-items:center;gap:.7vw;font-size:1.3vw;color:var(--g);cursor:pointer;user-select:none}
+.cal-switch input{appearance:none;width:3.4vw;height:1.8vw;border-radius:1vw;background:#c9cfbe;position:relative;cursor:pointer;transition:background .25s}
+.cal-switch input::after{content:"";position:absolute;left:.2vw;top:.2vw;width:1.4vw;height:1.4vw;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 .1vw .3vw rgba(0,0,0,.3)}
+.cal-switch input:checked{background:var(--g)}.cal-switch input:checked::after{transform:translateX(1.6vw)}
+.cal-months{display:flex;flex-wrap:wrap;justify-content:center;gap:.6vw;margin-top:1.6vw}
+.cal-months button{min-width:4.8vw;height:2.9vw;padding:0 1vw;border-radius:1.5vw;border:.12vw solid var(--g);background:transparent;color:var(--g);font:700 1.2vw/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.cal-months button:hover,.cal-months button:focus-visible{background:var(--g);color:var(--yellow);transform:translateY(-.2vw);outline:none}
+.cal-next{display:inline-flex;align-items:center;gap:1.2vw;margin-top:1.8vw;padding:.8vw 1.2vw .8vw 1.8vw;border-radius:3vw;background:var(--g);color:#fff;font-size:1.3vw}
+.cal-next b{color:var(--yellow);font-weight:800}
+.cal-next a{background:var(--yellow);color:var(--g);font-weight:800;padding:.5vw 1.4vw;border-radius:2vw;transition:transform .2s}
+.cal-next a:hover{transform:scale(1.06)}.cal-next a.slot{display:inline-flex;align-items:center;gap:.5vw}.cal-next a.slot img{width:1.8vw}.cta.dock{background:var(--yellow);color:var(--g)}.cta.dock img{filter:none}
+.cal-spread{display:flex;justify-content:center;gap:2.6vw;margin-top:3vw}
+.cal-page{position:relative;width:35vw;padding:0;border:0;border-radius:.8vw;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 .6vw 2.2vw rgba(60,80,40,.22);transition:transform .35s,box-shadow .35s,opacity 1s,translate 1s;opacity:0;translate:0 5vw}
+.cal.in .cal-page{opacity:1;translate:0 0}.cal.in .cal-page+.cal-page{transition-delay:0s,0s,.25s,.25s}
+.cal-page:hover,.cal-page:focus-visible{transform:translateY(-.5vw);box-shadow:0 1.2vw 3vw rgba(60,80,40,.3);outline:none}
+.cal-sheet{position:relative;width:100%;aspect-ratio:1240/1754}
+.cal-sheet img{width:100%;height:100%;display:block}
+.cal-marks{position:absolute;inset:0;pointer-events:none}
+.cal-marks i{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+.cal-marks .b{background:rgba(217,80,58,.62)}.cal-marks .r{background:rgba(245,208,79,.9)}
+.cal.off .cal-marks{display:none}
+.cal-tag{position:absolute;right:1vw;bottom:1vw;background:rgba(74,107,52,.92);color:#fff;font-size:1.1vw;padding:.5vw 1.1vw;border-radius:2vw}
+.cal-note{font-size:1.2vw;color:#6d7d5c;margin-top:2.2vw;line-height:1.7}
+.cal-lb{position:fixed;inset:0;z-index:500;background:rgba(20,32,12,.9);display:none;flex-direction:column}
+.cal-lb.open{display:flex}
+.cal-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8vw 1.6vw;padding:1vw 2vw;color:#fff;font-size:1.3vw}
+.cal-bar .grp{display:flex;align-items:center;gap:.6vw}
+.cal-bar button{min-width:3.2vw;height:2.9vw;padding:0 1.1vw;border-radius:1.5vw;border:.12vw solid rgba(255,255,255,.7);background:transparent;color:#fff;font:700 1.15vw/1 "Noto Sans TC","Microsoft JhengHei",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.cal-bar button:hover,.cal-bar button:focus-visible{background:var(--yellow);color:var(--g);border-color:var(--yellow);outline:none}
+.cal-scroll{flex:1;display:flex;overflow:auto;padding:0 2vw 2vw}
+.cal-scroll .cal-sheet{margin:auto;flex:none;width:var(--lw,60vw);background:#fff;border-radius:.6vw;box-shadow:0 1vw 3vw rgba(0,0,0,.5)}
+.cal-scroll .cal-marks i{pointer-events:auto}
+.cal-scroll{cursor:grab;user-select:none;-webkit-user-select:none}
+.cal-scroll.grab,.cal-scroll.grab *{cursor:grabbing!important}
+
+/* ===== footer ===== */
+footer{position:relative;height:15.6vw;background:var(--g);color:#fff}
+footer .l{position:absolute;left:8.3vw;bottom:2.6vw;font-size:1.5vw;line-height:2.1vw}
+footer .r{position:absolute;left:55vw;bottom:3.4vw;font-size:1.25vw}
+
+/* ===== 響應式：平板（≤1100px）— 版型維持等比縮放，放大導覽列與小字 ===== */
+@media (max-width:1100px){
+  .logo{height:6.8vw;left:2vw;top:.4vw;gap:1.2vw}
+  .logo img{height:5.4vw}
+  .logo b{font-size:3vw}
+  .logo small{font-size:1.2vw}
+  .menu-btn{width:11vw;height:5.4vw;margin-left:-5.5vw;border-radius:0 0 5.5vw 5.5vw}
+  .menu-btn:hover{height:6.4vw}
+  .cta{top:1.6vw;height:4.4vw;font-size:2.1vw;padding:0 2.2vw;gap:1vw;border-radius:.9vw}
+  .cta img{width:3.8vw}
+  .burger{width:2.8vw;height:2vw}
+  .burger i{height:.28vw}
+  .burger i:nth-child(2){top:.86vw}.burger i:nth-child(3){top:1.72vw}
+  .menu-btn[aria-expanded=true] .burger i:nth-child(1),.menu-btn[aria-expanded=true] .burger i:nth-child(3){top:.86vw}
+  nav{top:6.6vw;width:34vw;margin-left:-17vw;font-size:2.6vw;gap:2.4vw;padding:3.4vw}
+  .hero{--hh:79.6vw}
+  .hero .slide,.hero .dots,.hero .social{margin-top:7.6vw}
+  nav a::before{width:.8vw;height:.9vw;top:-1.3vw}
+  nav a::after{height:.3vw}
+  .visit li span,.ev p,.friendly p,.slide p{font-size:max(1.67vw,13px)}
+  footer .r{font-size:max(1.25vw,11px)}
+}
+
+/* ===== 響應式：手機（≤768px）— 區塊改為單欄堆疊，之後再整體精修 ===== */
+@media (max-width:768px){
+  .logo{height:50px;left:8px;top:5px;gap:6px}
+  .logo img{height:34px}
+  .logo b{font-size:16px}
+  .logo small{font-size:8px;margin-left:4px}
+  .menu-btn{width:56px;height:34px;margin-left:-28px;border-radius:0 0 28px 28px}
+  .menu-btn:hover{height:38px}
+  .cta{right:8px;top:12px;height:36px;font-size:13px;padding:0 10px;gap:5px;border-radius:6px}
+  .cta img{width:22px}
+  .burger{width:20px;height:14px}
+  .burger i{height:2px}
+  .burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
+  .menu-btn[aria-expanded=true] .burger i:nth-child(1),.menu-btn[aria-expanded=true] .burger i:nth-child(3){top:6px}
+  nav{top:38px;width:220px;margin-left:-110px;font-size:17px;gap:14px;padding:20px 22px;border-radius:14px}
+  nav a::before{width:6px;height:7px;top:-10px}
+  nav a::after{height:2px}
+  .menu-btn:focus-visible,nav a:focus-visible{outline-width:2px}
+
+  /* hero */
+  .hero{--hh:calc(125vw + 60px);--wo:10vw}
+  .hero .slide,.hero .dots,.hero .social{margin-top:60px}
+  .slide{width:100%}
+  .slide h1{left:6vw;top:36vw;font-size:11vw}
+  .slide p{left:6vw;top:54vw;width:88vw;font-size:4.2vw;line-height:6.6vw}
+  .dots{left:6vw;top:104vw;gap:10px}
+  .dots button{width:14px;height:14px;border-width:2px}
+  .social{right:4vw;top:26vw;gap:3vw}
+  .social a{width:11vw;height:11vw}
+  .watermark{font-size:16vw;top:calc(var(--hh) - 18vw)}
+  .visit .lift{width:38vw;top:-22vw}
+
+  /* 參觀資訊 */
+  .visit,.friendly{grid-template-columns:1fr;height:auto}
+  .visit .photo{height:70vw}
+  .visit .photo span{top:28vw;font-size:7vw}
+  .friendly .words{padding-bottom:8vw}
+  .friendly .words .learn,.friendly .photo .learn,.learn{width:60vw;height:14vw;border-radius:4vw;font-size:5vw;gap:2.5vw}
+  .friendly .words .learn{left:auto;margin:8vw 0 0}
+  .learn svg{width:5.5vw;height:5.5vw}
+  .visit .info{padding:8vw 6vw 8vw}
+  .visit .info .learn{left:auto;margin:8vw 0 0}
+  .visit .vmute{font-size:5vw;width:11vw;height:11vw}
+  .visit h2{font-size:11vw}
+  .visit ul{margin-top:4vw}
+  .visit li{height:auto;min-height:18vw;margin-right:0;padding:3vw 0;gap:3vw}
+  .visit li b{font-size:6.4vw;white-space:nowrap}
+  .visit li span{font-size:3.6vw;margin-right:0;white-space:normal;text-align:right}
+
+  /* 友善農業 */
+  .friendly .words{padding:10vw 6vw 10vw}
+  .swap{height:auto}.stage2{position:static;height:auto}.swap .visit,.swap .friendly{position:relative;inset:auto;height:auto}
+  .friendly .eyebrow{font-size:3.4vw}.friendly .lead{font-size:4.6vw}.friendly .items{grid-template-columns:1fr;row-gap:6vw;margin-top:7vw}.friendly .item .n{font-size:3.6vw}.friendly .item p{font-size:4vw;line-height:6.4vw}
+  .friendly h2{font-size:12vw}
+  .friendly h3{font-size:6.4vw}
+  .friendly .photo{height:75vw}
+
+  /* 轉場 */
+  .drop{height:280vh}
+  .drop .grain{width:34vw}
+  .events .wave{top:20vw}
+  .events .dec{display:none}
+
+  /* 活動 */
+  .events{height:auto;padding:6vw 6vw 10vw}
+  .events .ev{position:static;height:auto;display:flex;flex-direction:column;margin-bottom:12vw}
+  .events .ev .pic{position:static;width:100%;height:60vw;border-width:3vw;border-radius:4vw;order:-1;margin-bottom:5vw}
+  .events .ev.a .txt,.events .ev.b .txt,.events .ev.c .txt{position:static;width:auto;padding:0}
+  .ev h3{font-size:7.4vw}
+  .ev p{font-size:4vw;line-height:6.4vw;margin-top:3vw}
+
+  /* 時節日曆 */
+  .cal{padding:12vw 4vw 12vw}
+  .cal-eyebrow{font-size:3vw}.cal h2{font-size:9vw}.cal-sub{font-size:3.8vw}
+  .cal-legend{font-size:3.4vw;gap:3vw}.cal-legend i{width:3.6vw;height:3.6vw}
+  .cal-switch{font-size:3.6vw}.cal-switch input{width:10vw;height:5.4vw}.cal-switch input::after{width:4.2vw;height:4.2vw;left:.6vw;top:.6vw}.cal-switch input:checked::after{transform:translateX(4.6vw)}
+  .cal-months{gap:1.6vw}.cal-months button{min-width:15vw;height:9vw;font-size:3.6vw;border-radius:4.5vw}
+  .cal-next{font-size:3.6vw;gap:3vw;padding:2vw 2vw 2vw 4vw;border-radius:8vw;flex-wrap:wrap;justify-content:center}.cal-next a{padding:1.4vw 4vw}
+  .cal-spread{flex-direction:column;align-items:center;gap:6vw}
+  .cal-page{width:92vw;border-radius:2vw}
+  .cal-tag{font-size:3.2vw;padding:1.4vw 3vw;right:3vw;bottom:3vw}
+  .cal-note{font-size:3.4vw}
+  .cal-bar{font-size:3.6vw;padding:3vw 4vw}.cal-bar button{height:9vw;min-width:10vw;font-size:3.4vw;border-radius:4.5vw}
+
+  /* footer */
+  footer{height:auto;padding:10vw 6vw}
+  footer .l,footer .r{position:static;font-size:3.8vw;line-height:6vw}
+  footer .r{margin-top:6vw;font-size:3.2vw}
+}
+/* 預約導覽頁 */
+.book{position:fixed;inset:0;z-index:1000;background:var(--cream);overflow:auto;transform:translateY(100%);visibility:hidden;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s;color:var(--g)}
+.book.open{transform:none;visibility:visible;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.book-x{position:fixed;left:3vw;top:1.6vw;z-index:2;display:flex;align-items:center;gap:.6vw;border:0;background:var(--g);color:var(--yellow);font:700 1.3vw inherit;font-family:inherit;padding:.7vw 1.5vw;border-radius:.6vw;cursor:pointer;transition:transform .2s}
+.book-x:hover{transform:translateY(-.2vw)}
+.book-in{max-width:100vw;padding:5vw 4vw 0}
+.book h2{font-size:3.2vw;font-weight:500;text-align:center;letter-spacing:.05em}
+.bk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4vw;margin-top:4.5vw}
+.bk-card{background:var(--g);border-radius:2.2vw;padding:.8vw .8vw 1.4vw;color:#fff;text-align:left;cursor:pointer;border:.25vw solid transparent;transition:transform .25s,border-color .25s,box-shadow .25s}
+.bk-card:hover{transform:translateY(-.4vw)}
+.bk-card.sel{border-color:var(--yellow);box-shadow:0 .8vw 1.6vw rgba(74,107,52,.3)}
+.bk-card .ph{position:relative;height:17vw;border-radius:1.6vw;background:center/cover}
+.bk-card .ph em{position:absolute;left:.6vw;top:.6vw;background:rgba(160,200,70,.92);color:#fff;font-style:normal;font-size:1.3vw;padding:.2vw 1vw;border-radius:1vw}
+.bk-card .p0{background-image:url("img/IMG_6695.jpeg");background-position:center 68%}.bk-card .p1{background-image:url("img/79D31F35-3ECE-4020-9EFB-433E50DE4BF1.jpg")}.bk-card .p2{background-image:url("img/77D9D8EA-072A-4CBF-AF6B-63CF0B3DAA6C.jpg")}.bk-card h3{font-size:2.1vw;font-weight:500;margin:.8vw .2vw .5vw}
+.bk-card p{font-size:1.15vw;margin:.3vw .2vw;opacity:.92}
+.bk-card .go{display:block;margin:1vw auto 0;width:16vw;height:5vw;border:0;border-radius:.6vw;font:inherit;font-size:2vw;cursor:pointer;background:var(--yellow);color:var(--g);transition:transform .2s,filter .2s}
+.bk-card .go:hover{transform:translateY(-.2vw)}
+.bk-card .go.full{background:#d84a34;color:var(--yellow);cursor:not-allowed}
+.bk-hr{width:50vw;height:1px;background:rgba(74,107,52,.35);margin:5vw auto 0}
+.bk-main{display:grid;grid-template-columns:1fr 27vw;gap:6vw;padding:3.5vw 2vw 0}
+.bk-main h3{font-size:3vw;font-weight:500}
+.bk-main .desc{font-size:1.4vw;line-height:1.55;margin-top:1.4vw}
+.bk-main .info{margin-top:3vw;font-size:1.5vw;line-height:1.9}
+.bk-main .info b{display:block;font-size:1.6vw;margin-bottom:.3vw}
+.bk-main li{margin-left:1.6em;font-weight:700}
+.bk-side{font-size:1.5vw}
+.bk-side .row{display:flex;justify-content:space-between;align-items:center;padding:1.4vw 0;border-bottom:1px solid rgba(74,107,52,.4)}
+.bk-side select{appearance:none;font:inherit;font-size:1.3vw;color:var(--g);background:var(--cream);border:.2vw solid var(--g);border-radius:2vw;padding:.4vw 2.4vw .4vw 1.6vw}
+.bk-side .next{display:block;margin:1.8vw 0 0 auto;border:0;background:var(--g);color:#fff;font:inherit;font-size:1.5vw;padding:.7vw 2.6vw;border-radius:2vw;cursor:pointer;transition:transform .2s}
+.bk-side .next:hover{transform:translateY(-.2vw)}
+.bk-side .msg{margin-top:1vw;font-size:1.1vw;color:#d84a34;text-align:right;min-height:1.5em}
+.bk-note{padding:4vw 2vw 0;font-size:1.4vw;line-height:1.75}
+.bk-note h3{font-size:3vw;font-weight:500;margin:0 0 2vw}
+.bk-note b{display:block;margin-top:1vw}
+.bk-note li{margin-left:1.6em}
+.bk-foot{margin-top:6vw;background:var(--g);color:#fff;padding:2.6vw 4vw;display:flex;justify-content:space-between;align-items:flex-end;font-size:1.4vw;line-height:1.5}
+.bk-foot small{font-size:1vw}
+.bk-card p{display:flex;align-items:center;gap:.6vw}.bk-card p img{width:1.5vw;height:1.5vw;object-fit:contain}
+.bk-side .hd{display:flex;justify-content:space-between;font-size:1.5vw;padding-bottom:1.1vw;border-bottom:1px solid rgba(74,107,52,.4)}
+.bk-side .pay{background:#f3e7b4;color:#6b5a1d;font-size:1.05vw;line-height:1.6;padding:.9vw 1.1vw;border-radius:.5vw;margin-top:1.4vw}
+.bk-side .acts{display:flex;justify-content:space-between;margin-top:1.8vw;gap:1vw}
+.bk-side .acts button{border:0;font:inherit;font-size:1.4vw;padding:.7vw 2.4vw;border-radius:2vw;cursor:pointer;background:var(--g);color:#fff;transition:transform .2s}
+.bk-side .acts button:hover{transform:translateY(-.2vw)}
+.bk-side .acts .prev{background:#a9b79c}.bk-side .acts .only{margin-left:auto}
+.bk-side .msg{margin-top:1vw;font-size:1.1vw;color:#d84a34;text-align:right;min-height:1.4em}
+.bk-side .mon{display:flex;justify-content:space-between;align-items:center;margin:1.4vw 0 .6vw;font-size:1.5vw}
+.bk-side .mon button{border:0;background:none;color:var(--g);font:inherit;font-size:1.6vw;cursor:pointer;padding:0 1vw}
+.bk-side .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:.3vw;text-align:center;font-size:1.2vw}
+.bk-side .cg span{opacity:.7;padding:.3vw 0}
+.bk-side .cg button{aspect-ratio:1;border:0;border-radius:50%;background:none;color:var(--g);font:inherit;cursor:pointer;position:relative}
+.bk-side .cg button:hover:not(:disabled){background:rgba(74,107,52,.14)}
+.bk-side .cg button:disabled{opacity:.25;cursor:not-allowed}
+.bk-side .cg button.b{background:rgba(216,74,52,.16);opacity:.55}.bk-side .cg button.r{background:rgba(245,208,79,.35);opacity:.6}
+.bk-side .cg button.on{background:var(--g);color:#fff;opacity:1}
+.bk-side .tm{display:flex;gap:.8vw;margin-top:1.2vw;flex-wrap:wrap}
+.bk-side .tm button{border:.15vw solid var(--g);background:none;color:var(--g);font:inherit;font-size:1.2vw;padding:.4vw 1.4vw;border-radius:2vw;cursor:pointer}
+.bk-side .tm button.on{background:var(--g);color:#fff}
+.bk-side .sum{display:flex;justify-content:space-between;font-size:1.2vw;margin-top:1vw}
+.bk-side .fr{display:grid;grid-template-columns:5.5vw 1fr;gap:.9vw 1vw;align-items:center;margin-top:1.2vw;font-size:1.3vw}
+.bk-side .fr input,.bk-side .fr select,.bk-side .fr textarea{font:inherit;font-size:1.2vw;color:var(--g);background:#f1efe4;border:1px solid rgba(74,107,52,.35);border-radius:.5vw;padding:.55vw .8vw;width:100%;box-sizing:border-box}
+.bk-side .fr textarea{height:6vw;resize:vertical}
+.bk-side .ck{display:flex;gap:.7vw;align-items:flex-start;margin-top:1.1vw;font-size:1.2vw;line-height:1.5;cursor:pointer}
+.bk-side .ck input{margin-top:.35vw;accent-color:var(--g);width:1.1vw;height:1.1vw}
+.bk-side .tx{font-size:1.2vw;line-height:1.55;margin-top:1.1vw}
+.bk-side details{border-top:1px solid rgba(74,107,52,.3);padding:.8vw 0;font-size:1.2vw}
+.bk-side summary{cursor:pointer;display:flex;justify-content:space-between;list-style:none}.bk-side summary::after{content:'+'}.bk-side details[open] summary::after{content:'−'}
+.bk-side details p{margin-top:.6vw;line-height:1.6;opacity:.85}
+.bk-side .ok{text-align:center;font-size:1.5vw;line-height:1.7;padding:2vw 0}
+@media (max-width:768px){
+  .bk-card p img{width:4.4vw;height:4.4vw}
+  .bk-side .hd,.bk-side .mon{font-size:4.2vw}.bk-side .pay{font-size:3.2vw;padding:2.5vw 3vw;border-radius:1.5vw}
+  .bk-side .acts button{font-size:4vw;padding:2vw 7vw;border-radius:6vw}.bk-side .msg{font-size:3.2vw}
+  .bk-side .cg{font-size:3.6vw;gap:1vw}.bk-side .tm button{font-size:3.6vw;padding:1.4vw 4vw}.bk-side .sum{font-size:3.6vw}
+  .bk-side .fr{grid-template-columns:18vw 1fr;font-size:3.8vw;gap:2.4vw 3vw}.bk-side .fr input,.bk-side .fr select,.bk-side .fr textarea{font-size:3.6vw;padding:2vw 2.6vw;border-radius:1.5vw}.bk-side .fr textarea{height:20vw}
+  .bk-side .ck,.bk-side .tx,.bk-side details{font-size:3.6vw}.bk-side .ck input{width:4vw;height:4vw;margin-top:1vw}.bk-side .ok{font-size:4.2vw}
+}@media (max-width:768px){
+  .book-x{font-size:3.6vw;padding:2vw 4vw;left:3vw;top:3vw;border-radius:2vw}
+  .book-in{padding:18vw 5vw 0}.book h2{font-size:7vw}
+  .bk-cards{grid-template-columns:1fr;gap:5vw;margin-top:8vw}
+  .bk-card{border-radius:6vw;padding:2vw 2vw 4vw}.bk-card .ph{height:48vw;border-radius:4.5vw}.bk-card .ph em{font-size:3.6vw;padding:.6vw 3vw}
+  .bk-card .p0{background-image:url("img/IMG_6695.jpeg");background-position:center 68%}.bk-card .p1{background-image:url("img/79D31F35-3ECE-4020-9EFB-433E50DE4BF1.jpg")}.bk-card .p2{background-image:url("img/77D9D8EA-072A-4CBF-AF6B-63CF0B3DAA6C.jpg")}.bk-card h3{font-size:6vw}.bk-card p{font-size:3.6vw}.bk-card .go{width:50vw;height:13vw;font-size:5.4vw;border-radius:2vw}
+  .bk-hr{width:80vw;margin-top:9vw}
+  .bk-main{grid-template-columns:1fr;gap:6vw;padding:8vw 0 0}.bk-main h3{font-size:7vw}.bk-main .desc,.bk-main .info{font-size:3.8vw}.bk-main .info b{font-size:4.2vw}
+  .bk-side{font-size:4vw}.bk-side select{font-size:3.8vw;padding:1.2vw 7vw 1.2vw 4vw;border-radius:6vw}.bk-side .next{font-size:4.2vw;padding:2vw 8vw;border-radius:6vw}.bk-side .msg{font-size:3.2vw}
+  .bk-note{padding:9vw 0 0;font-size:3.8vw}.bk-note h3{font-size:7vw}
+  .bk-foot{flex-direction:column;align-items:flex-start;gap:3vw;font-size:3.8vw;padding:7vw 5vw;margin-top:10vw}.bk-foot small{font-size:3vw}
+}</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">
+    <img src="img/logo-circle.png" alt="">
+    <div><b>好楓戶</b><small>Full Eco-Farm</small></div>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="開啟選單"><span class="burger"><i></i><i></i><i></i></span></button>
+  <a class="cta" href="#calendar"><img src="img/老鷹2.png" alt="">預約導覽</a>
+  <nav id="menu">
+    <a href="#top">關於我們</a>
+    <a href="#visit">參觀資訊</a>
+    <a href="#friendly">友善農業</a>
+    <a href="#calendar">時節日曆</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="bg"></div>
+  <div class="slide on"><h1>大地豐味</h1>
+  <p>每一口鮮甜，都是土地最真摯的饋贈。好楓戶農家扎根於桃園龜山楓樹坑的百年梯田，以友善土地的自然農法，細心照料每一株作物。順應四時節氣生長的新鮮蔬果，吸飽了山谷的晨露與陽光，將大地的純粹與生命力，完整封存在最自然的風味裡。</p></div>
+  <div class="slide"><h1>風土滋味</h1><p>用味蕾，讀懂農村的故事 我們相信，認識一塊土地最快的方式，就是品嚐它所孕育的味道。好楓戶不追求華麗的加工，而是透過當季鮮採的農產與質樸的料理，讓「味道」成為溝通的橋樑。從泥土的芬芳到入口的甘甜，每一種滋味都訴說著農人順天應時的堅持，與人與自然和諧共處的日常。</p></div>
+  <div class="slide"><h1>共好邀請</h1><p>走進田野，看見農法與自然的共協 分享新鮮蔬果只是起點，推廣友善農業、守護土地生機才是好楓戶的核心初衷。我們透過深度的田間導覽與生態體驗，邀請你親自走進這座百年梯田，看見我們如何不施農藥、與昆蟲鳥獸共享這片土地。在這裡，每一次的導覽都是一場自然教育，讓你從產地理解「人與環境共好」的真正意義。</p></div>
+  <div class="dots"><button class="on" aria-label="第 1 張"></button><button aria-label="第 2 張"></button><button aria-label="第 3 張"></button></div>
+  <div class="social">
+    <a href="#" aria-label="Facebook"><img src="img/icon-facebook.png" alt=""></a>
+    <a href="#" aria-label="Instagram"><img src="img/iconmonstr-instagram-14-240.png" alt=""></a>
+  </div>
+  <div class="watermark"><span>好</span><span>楓</span><span>戶</span><span>農</span><span>家</span></div>
+</section>
+
+<div class="swap" id="swap"><div class="stage2">
+<section class="visit" id="visit">
+  <img class="lift" src="img/老鷹-帶頁.png" alt="" aria-hidden="true">
+  <div class="photo"><video src="video/promo.mp4" poster="img/IMG_20261002_102157.jpg" autoplay muted loop playsinline preload="metadata" aria-label="宣傳影片"></video><button class="vmute" type="button" aria-label="開啟聲音">🔇</button></div>
+  <div class="info">
+    <h2>Full Eco-Farm</h2>
+    <ul>
+      <li><b>友善農業</b><span>減少人為耕作對自然環境的破壞</span></li>
+      <li><b>食農教育</b><span>認識食物來源、農作過程與飲食文化</span></li>
+      <li><b>環境教育</b><span>推廣生物多樣性與生態保育</span></li>
+      <li><b>社區營造</b><span>保存楓樹坑地方歷史及農村文化</span></li>
+      <li><b>農事體驗</b><span>帶領親子、學生及團體認識農業</span></li>
+    </ul>
+    <a class="learn" href="about.html"><b>LEARN MORE</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<section class="friendly" id="friendly">
+  <div class="words">
+    <span class="eyebrow">FRIENDLY FARMING</span>
+    <h2>友善農業</h2>
+    <p class="lead">與土地互相照顧，讓每一株作物自然長大。</p>
+    <div class="items">
+      <div class="item"><span class="n">01</span><h3>先養地再種菜</h3><p>守護梯田的土壤健康，讓作物順著自然節奏扎根，不靠化學肥料硬催生長。</p></div>
+      <div class="item"><span class="n">02</span><h3>與生物共享田野</h3><p>保留田間的生態多樣性，讓天敵與夥伴一起幫忙維持平衡。</p></div>
+      <div class="item"><span class="n">03</span><h3>順應時節</h3><p>跟著四季與節氣耕作，在對的時間收穫對的味道，也讓人慢下腳步。</p></div>
+      <div class="item"><span class="n">04</span><h3>從產地到餐桌</h3><p>透過農產與導覽，讓更多人認識友善農業，每一次選擇都支持環境永續。</p></div>
+    </div>
+    <a class="learn" href="about.html"><b>LEARN MORE</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="photo"></div>
+</section>
+</div></div>
+
+<section class="drop" id="drop">
+  <div class="stage">
+    <img class="grain" src="img/米%20平化.png" alt="">
+    <div class="disc g"></div>
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="disc c"></div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <i class="wave"></i><i class="wave"></i><i class="wave"></i>
+  <img class="dec d1" src="img/秋_稻米.png" alt="" style="--r:-8deg;--o:.11">
+  <img class="dec d2" src="img/春_箭萵苣.png" alt="" style="--r:-22deg;--o:.09">
+  <img class="dec d3" src="img/春_箭萵苣.png" alt="" style="--r:28deg;--o:.07">
+  <img class="dec d6" src="img/九層塔2.png" alt="" style="--r:8deg;--o:.1">
+  <div class="ev a">
+    <div class="txt"><h3>農事體驗</h3><p>水稻插秧體驗、巡田與水田管理、撿拾福壽螺、稻米收割、傳統打穀體驗，認識季節性農作物。透過實際參與耕作，了解稻米從種植到收成的過程，建立對食物與土地的認識。</p></div>
+    <div class="pic"></div>
+  </div>
+  <div class="ev b">
+    <div class="txt"><h3>農村手作</h3><p>稻草按摩拍打棒、祈福稻草魚、稻草創意吊飾、稻草拼貼春聯、稻草手抄紙、稻殼抱枕。利用農業生產後留下的稻草及稻殼進行再創作，將農業剩餘資材轉化為生活用品，傳遞循環利用的觀念。</p></div>
+    <div class="pic"></div>
+  </div>
+  <div class="ev c">
+    <div class="txt"><h3>米食與料理體驗</h3><p>彩色糯米米飯塔 DIY、農產品料理教學、全穀糙米飲食教育、在地當季食材認識。透過料理及飲食活動，認識農產品的特色，建立健康飲食與珍惜食物的觀念。</p></div>
+    <div class="pic"></div>
+  </div>
+</section>
+
+<section class="cal" id="calendar">
+  <p class="cal-eyebrow">SEASONAL CALENDAR</p>
+  <h2>時節日曆</h2>
+  <p class="cal-sub">2027 丁未年・農事生活年曆</p>
+  <div class="cal-tools">
+    <div class="cal-legend"><span><i class="b"></i>已被預約</span><span><i class="r"></i>休息日</span><span><i class="o"></i>其餘日期歡迎預約參訪</span></div>
+    <label class="cal-switch"><input type="checkbox" id="calSwitch" checked>顯示預約狀況</label>
+  </div>
+  <div class="cal-months" id="calMonths" aria-label="快速跳到月份"></div>
+  <div class="cal-next" id="calNext" hidden></div>
+  <div class="cal-spread">
+    <button class="cal-page" data-p="1" aria-label="放大查看 1 到 7 月"><div class="cal-sheet"><img src="img/cal-2027-1.jpg" alt="2027 年曆 1 到 7 月"><div class="cal-marks"></div></div><span class="cal-tag">點擊放大</span></button>
+    <button class="cal-page" data-p="2" aria-label="放大查看 8 到 12 月"><div class="cal-sheet"><img src="img/cal-2027-2.jpg" alt="2027 年曆 8 到 12 月"><div class="cal-marks"></div></div><span class="cal-tag">點擊放大</span></button>
+  </div>
+  <p class="cal-note">點選上方月份或直接點日曆，可放大查看；滑鼠移到標示的日期上會顯示狀態。<br>想預約參訪，請選擇沒有標示的日期，再按「預約導覽」。</p>
+</section>
+<div class="cal-lb" id="calLb" role="dialog" aria-modal="true" aria-label="放大檢視年曆">
+  <div class="cal-bar">
+    <div class="grp"><button id="lbPrev">◀ 上一頁</button><span id="lbTitle"></span><button id="lbNext">下一頁 ▶</button></div>
+    <div class="grp"><button id="lbOut" aria-label="縮小">－</button><button id="lbFit">適合畫面</button><button id="lbIn" aria-label="放大">＋</button><button id="lbClose" aria-label="關閉">✕ 關閉</button></div>
+  </div>
+  <div class="cal-scroll" id="calScroll"></div>
+</div>
+
+<footer>
+  <div class="l">聯絡資訊:<br>桃園市龜山區楓樹里中坑街 106 號<br>電話:0988-866-271<br>電子郵件:fullecofarm@yahoo.com.tw</div>
+  <div class="r">Copyright © 2026 好楓戶農家 All Rights Reserved.</div>
+</footer>
+
+<script>
+  /* 收合式選單 */
+  (function(){
+    const btn=document.querySelector('.menu-btn'),nav=document.getElementById('menu');
+    function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'關閉選單':'開啟選單');}
+    btn.addEventListener('click',e=>{e.stopPropagation();set(!nav.classList.contains('open'));});
+    nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',e=>{if(!nav.contains(e.target))set(false);});
+    addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);btn.focus();}});
+    const hero=document.querySelector('.hero');
+    const secs=[...document.querySelectorAll('section,footer')];
+    const dark=new Set(['visit','friendly']);
+    function isDark(el){return el.tagName==='FOOTER'||[...el.classList].some(c=>dark.has(c));}
+    function update(){
+      /* 導覽列區域（頁面最上緣）下方是哪個區塊 → 決定亮暗配色 */
+      const y=window.innerWidth*0.03;
+      let cur=hero;
+      secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=s;});
+      let darkNow=cur!==hero&&isDark(cur);
+      document.body.classList.toggle('scrolled',scrollY>10);
+      /* 米粒轉場 */
+      const drop=document.getElementById('drop'),dr=drop.getBoundingClientRect();
+      const range=dr.height-innerHeight;
+      const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t);};
+      const p2=Math.min(1,Math.max(0,-dr.top/range));
+      const R=Math.hypot(innerWidth,innerHeight)/2*1.06;
+      const gR=R*ease((p2-.28)/.4),cR=R*ease((p2-.6)/.38);
+      const st=drop.firstElementChild;
+      st.querySelector('.grain').style.transform='scale('+(1+1.4*ease(p2/.3))+') rotate('+(ease(p2/.3)*-12)+'deg)';
+      st.querySelector('.disc.g').style.clipPath='circle('+gR+'px at 50% 50%)';
+      st.querySelector('.disc.c').style.clipPath='circle('+cR+'px at 50% 50%)';
+      [['.r1',10],['.r2',20]].forEach(([s,off])=>{
+        const el=st.querySelector(s),r=cR+off*innerWidth/100*.6,show=cR>1&&cR<R*.98;
+        el.style.width=el.style.height=(r*2)+'px';el.style.opacity=show?(s==='.r1'?.8:.45):0;
+      });
+      if(cur===drop){
+        const d=Math.hypot(innerWidth/2-innerWidth*.08,innerHeight/2-innerWidth*.03);
+        darkNow=gR>d&&cR<d;
+      }
+      document.body.classList.toggle('dark',darkNow);
+      /* 主視覺被下一頁蓋過的程度 0~1，用來逐漸壓暗底圖 */
+      const r=hero.getBoundingClientRect(),next=hero.nextElementSibling.getBoundingClientRect();
+      const p=Math.min(1,Math.max(0,(innerHeight-next.top)/innerHeight));
+      hero.style.setProperty('--p',p.toFixed(3));
+      /* 參觀資訊→友善農業：階梯狀方塊由下往上推起，變成新的畫面（參考影片 CropTab→下一頁） */
+      const sw=document.getElementById('swap'),stg=sw.firstElementChild,fr=document.getElementById('friendly');
+      if(innerWidth>768){
+        const sr=sw.getBoundingClientRect(),T=Math.min(0,innerHeight-stg.offsetHeight),travel=sw.offsetHeight-stg.offsetHeight;
+        const pw=Math.min(1,Math.max(0,(T-sr.top)/travel)),N=9,D=.85,pts=['0% 100%'];
+        for(let i=0;i<N;i++){const h=ease(pw*(1+D)-i*D/N),y=(100-h*100).toFixed(2)+'%';pts.push((i/N*100).toFixed(2)+'% '+y,((i+1)/N*100).toFixed(2)+'% '+y);}
+        pts.push('100% 100%');
+        fr.style.clipPath=pw>=1?'none':'polygon('+pts.join(',')+')';
+        if(pw>.5)fr.classList.add('in');
+      }else fr.style.clipPath='none';
+      /* 老鷹比頁面更早升起，帶著頁面上來 */
+      const lift=document.querySelector('.visit .lift'),vt=document.getElementById('visit').getBoundingClientRect().top;
+      lift.style.transform='translate(-50%,'+(-Math.min(1,Math.max(0,vt/innerHeight))*6)+'vw)';
+      /* 往下多捲的那一段，底圖以頂端為中心逐漸放大，填滿下方，不另外補圖 */
+      const bgEl=hero.firstElementChild,T=parseFloat(getComputedStyle(hero).top)||0;
+      const k=hero.offsetHeight/bgEl.offsetHeight,q=T<0?Math.min(1,Math.max(0,scrollY/-T)):0;
+      bgEl.style.transform='scale('+(1+(k-1)*q).toFixed(4)+')';
+    }
+
+    /* 逐字／逐行遮罩切字，並指定出場延遲 */
+    function mask(el,mode,d0,step){
+      const t=el.textContent.trim();
+      const parts=mode==='char'?[...t]:mode==='word'?t.split(' '):[t];
+      el.setAttribute('aria-label',t);el.textContent='';
+      parts.forEach((w,k)=>{
+        const m=document.createElement('span');m.className='mk';m.setAttribute('aria-hidden','true');
+        const i=document.createElement('i');i.textContent=w;i.style.setProperty('--d',(d0+k*step).toFixed(2));m.appendChild(i);
+        el.appendChild(m);if(mode==='word'&&k<parts.length-1)el.appendChild(document.createTextNode(' '));
+      });
+    }
+    const vis=document.getElementById('visit'),fri=document.getElementById('friendly');
+    mask(vis.querySelector('h2'),'word',0,.12);
+    vis.querySelectorAll('li').forEach((li,k)=>li.style.setProperty('--d',(.35+k*.14).toFixed(2)));
+    mask(fri.querySelector('h2'),'char',0,.1);
+    fri.querySelector('.eyebrow').style.setProperty('--d','.1');fri.querySelector('.lead').style.setProperty('--d','.55');
+    fri.querySelectorAll('.item').forEach((it,k)=>{it.querySelector('.n').style.setProperty('--d',(.7+k*.22).toFixed(2));mask(it.querySelector('h3'),'line',.78+k*.22,0);it.querySelector('p').style.setProperty('--d',(.95+k*.22).toFixed(2));});
+    document.querySelectorAll('a[href="#friendly"]').forEach(a=>a.addEventListener('click',e=>{
+      if(innerWidth<=768)return;e.preventDefault();const sw=document.getElementById('swap');
+      scrollTo({top:sw.getBoundingClientRect().top+scrollY+sw.offsetHeight-innerHeight-(Math.max(0,innerHeight-sw.firstElementChild.offsetHeight)),behavior:'smooth'});}));
+    const secIO=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.3});
+    secIO.observe(vis);if(innerWidth<=768)secIO.observe(fri);
+    const evs=document.getElementById('events');
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){evs.classList.add('in');o.disconnect();}}),{threshold:.2}).observe(evs);
+    const rowIO=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.35});
+    document.querySelectorAll('.events .ev').forEach(r=>rowIO.observe(r));
+    addEventListener('scroll',()=>{set(false);update();},{passive:true});
+    addEventListener('resize',update);update();
+  })();
+(function(){
+  const hero=document.querySelector('.hero'),slides=[...hero.querySelectorAll('.slide')],dots=[...hero.querySelectorAll('.dots button')];
+  let i=0,t;
+  function go(n){slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on');}
+  function play(){clearInterval(t);t=setInterval(()=>go(i+1),5000);}
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{go(n);play();}));
+  hero.addEventListener('mouseenter',()=>clearInterval(t));
+  hero.addEventListener('mouseleave',play);
+  play();
+})();
+/* ===== 時節日曆 2027：年曆圖上疊加預約狀況 ===== */
+(function(){
+  const GEO={"1":{"p":1,"x0":0.33293,"dx":0.03036,"y0":0.06842,"dy":0.02474,"first":5,"days":31,"rows":6},"2":{"p":1,"x0":0.08746,"dx":0.03036,"y0":0.20981,"dy":0.02487,"first":1,"days":28,"rows":5},"5":{"p":1,"x0":0.75816,"dx":0.0303,"y0":0.36688,"dy":0.02474,"first":6,"days":31,"rows":6},"3":{"p":1,"x0":0.04756,"dx":0.03036,"y0":0.39339,"dy":0.0248,"first":1,"days":31,"rows":5},"4":{"p":1,"x0":0.26763,"dx":0.03036,"y0":0.54361,"dy":0.0248,"first":4,"days":30,"rows":5},"6":{"p":1,"x0":0.58081,"dx":0.0303,"y0":0.64054,"dy":0.0248,"first":2,"days":30,"rows":5},"7":{"p":1,"x0":0.70093,"dx":0.0303,"y0":0.83523,"dy":0.0248,"first":4,"days":31,"rows":5},"8":{"p":2,"x0":0.17977,"dx":0.03036,"y0":0.05587,"dy":0.02509,"first":0,"days":31,"rows":5},"9":{"p":2,"x0":0.78839,"dx":0.0303,"y0":0.18814,"dy":0.0248,"first":3,"days":30,"rows":5},"10":{"p":2,"x0":0.05965,"dx":0.03036,"y0":0.64709,"dy":0.02474,"first":5,"days":31,"rows":6},"11":{"p":2,"x0":0.4341,"dx":0.03036,"y0":0.74943,"dy":0.0248,"first":1,"days":30,"rows":5},"12":{"p":2,"x0":0.70576,"dx":0.0303,"y0":0.84493,"dy":0.0248,"first":3,"days":31,"rows":5}};
+  /* 預約資料（示意，之後改成實際資料即可）：REST_WEEKDAY 為每週固定休息日（0=週日…6=週六），REST／BOOKED 為個別日期 */
+  const REST_WEEKDAY=[1];
+  const REST=['2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-02-10'];
+  const BOOKED=['2027-01-09','2027-01-16','2027-01-23','2027-02-13','2027-03-06','2027-03-13','2027-03-20','2027-04-03','2027-04-24','2027-05-08','2027-05-15','2027-05-29','2027-06-12','2027-06-19','2027-07-03','2027-07-17','2027-08-07','2027-08-21','2027-09-11','2027-09-18','2027-10-02','2027-10-09','2027-10-23','2027-11-06','2027-11-20','2027-12-04','2027-12-11'];
+  const WD=['日','一','二','三','四','五','六'],pad=n=>String(n).padStart(2,'0');
+  function status(m,d){
+    const key='2027-'+pad(m)+'-'+pad(d),wd=new Date(2027,m-1,d).getDay();
+    if(BOOKED.includes(key))return 'b';
+    if(REST.includes(key)||REST_WEEKDAY.includes(wd))return 'r';
+    return '';
+  }
+  window.calStatus=(y,m,d)=>y===2027?status(m,d):'';
+  const label={b:'已被預約',r:'休息日'};
+  function marks(box,page){
+    box.textContent='';
+    Object.entries(GEO).forEach(([m,g])=>{
+      if(g.p!==page)return;
+      for(let d=1;d<=g.days;d++){
+        const st=status(+m,d);if(!st)continue;
+        const i=g.first+d-1,e=document.createElement('i');
+        e.className=st;
+        e.style.left=((g.x0+(i%7)*g.dx)*100).toFixed(3)+'%';
+        e.style.top=((g.y0+Math.floor(i/7)*g.dy+8/3508)*100).toFixed(3)+'%';
+        e.style.width=(g.dx*0.98*100).toFixed(3)+'%';
+        e.title=m+'/'+d+'（週'+WD[(g.first+d-1)%7]+'）'+label[st];
+        box.appendChild(e);
+      }
+    });
+  }
+  const cal=document.getElementById('calendar'),pages=[...document.querySelectorAll('.cal-page')];
+  pages.forEach(b=>marks(b.querySelector('.cal-marks'),+b.dataset.p));
+  document.getElementById('calSwitch').addEventListener('change',e=>cal.classList.toggle('off',!e.target.checked));
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){cal.classList.add('in');o.disconnect();}}),{threshold:.12}).observe(cal);
+  /* 月份快捷鍵 */
+  const mb=document.getElementById('calMonths');
+  for(let m=1;m<=12;m++){const b=document.createElement('button');b.textContent=m+'月';b.addEventListener('click',()=>open(GEO[m].p,2.3,m));mb.appendChild(b);}
+  /* 最近可預約日 */
+  (function(){
+    const box=document.getElementById('calNext'),now=new Date();now.setHours(0,0,0,0);
+    for(let t=new Date(Math.max(+now,+new Date(2027,0,1)));t<=new Date(2027,11,31);t.setDate(t.getDate()+1)){
+      if(status(t.getMonth()+1,t.getDate()))continue;
+      box.hidden=false;
+      box.innerHTML='最近可預約參訪日：<b>'+t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate()+'（週'+WD[t.getDay()]+'）</b><a class="slot" href="#calendar"><img src="img/老鷹2.png" alt="">預約導覽</a>';
+      return;
+    }
+  })();
+  /* 放大檢視 */
+  const lb=document.getElementById('calLb'),sc=document.getElementById('calScroll'),title=document.getElementById('lbTitle');
+  let cur=1,zoom=1,focus=null;
+  const base=()=>Math.min(innerWidth*.94,(innerHeight-innerWidth*.06-40)*1240/1754);
+  function layout(keep){
+    const sheet=sc.firstElementChild;if(!sheet)return;
+    sheet.style.setProperty('--lw',(base()*zoom).toFixed(0)+'px');
+    if(focus){
+      const g=GEO[focus],w=sheet.offsetWidth,h=sheet.offsetHeight;
+      sc.scrollLeft=(g.x0+3*g.dx)*w-sc.clientWidth/2;
+      sc.scrollTop=(g.y0+((g.rows-1)/2)*g.dy)*h-sc.clientHeight/2;
+    }
+  }
+  function show(p){
+    cur=p;title.textContent=p===1?'1–7 月':'8–12 月';
+    const src=pages[p-1].querySelector('.cal-sheet').cloneNode(true);
+    sc.textContent='';sc.appendChild(src);marks(src.querySelector('.cal-marks'),p);
+    sc.classList.toggle('off',!document.getElementById('calSwitch').checked);
+    src.querySelector('.cal-marks').style.display=document.getElementById('calSwitch').checked?'':'none';
+  }
+  function open(p,z,m){
+    zoom=z||1;focus=m||null;show(p);lb.classList.add('open');document.body.style.overflow='hidden';
+    layout();lb.querySelector('#lbClose').focus();
+  }
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  pages.forEach(b=>b.addEventListener('click',()=>open(+b.dataset.p,1)));
+  lb.querySelector('#lbClose').addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target===sc)close();});
+  document.getElementById('lbPrev').addEventListener('click',()=>{focus=null;show(cur===1?2:1);layout();});
+  document.getElementById('lbNext').addEventListener('click',()=>{focus=null;show(cur===1?2:1);layout();});
+  document.getElementById('lbIn').addEventListener('click',()=>{focus=null;zoom=Math.min(4,zoom*1.35);layout();});
+  document.getElementById('lbOut').addEventListener('click',()=>{focus=null;zoom=Math.max(1,zoom/1.35);layout();});
+  document.getElementById('lbFit').addEventListener('click',()=>{focus=null;zoom=1;layout();});
+  let drag=null,moved=false;
+  sc.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};moved=false;
+  });
+  addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!moved&&Math.abs(dx)+Math.abs(dy)<5)return;
+    moved=true;focus=null;sc.classList.add('grab');
+    sc.scrollLeft=drag.l-dx;sc.scrollTop=drag.t-dy;
+  });
+  addEventListener('pointerup',()=>{drag=null;sc.classList.remove('grab');});
+  addEventListener('pointercancel',()=>{drag=null;sc.classList.remove('grab');});
+  sc.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false;}},true);
+  sc.addEventListener('dragstart',e=>e.preventDefault());
+  lb.addEventListener('wheel',e=>{
+    if(!lb.classList.contains('open'))return;
+    e.preventDefault();focus=null;
+    const sheet=sc.firstElementChild;if(!sheet)return;
+    const r=sheet.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    const nz=Math.max(1,Math.min(4,zoom*Math.pow(1.0018,-e.deltaY)));
+    if(nz===zoom)return;
+    zoom=nz;layout();
+    const r2=sheet.getBoundingClientRect();
+    sc.scrollLeft+=r2.left+fx*r2.width-e.clientX;
+    sc.scrollTop+=r2.top+fy*r2.height-e.clientY;
+  },{passive:false});
+  addEventListener('keydown',e=>{
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){focus=null;show(cur===1?2:1);layout();}
+    if(e.key==='+'||e.key==='=')document.getElementById('lbIn').click();
+    if(e.key==='-')document.getElementById('lbOut').click();
+  });
+  addEventListener('resize',()=>{if(lb.classList.contains('open'))layout();});
+})();
+</script>
+<script>
+(function(){const v=document.querySelector('.visit .photo video'),b=document.querySelector('.visit .vmute');if(!v||!b)return;
+b.addEventListener('click',()=>{v.muted=!v.muted;b.textContent=v.muted?'🔇':'🔊';b.setAttribute('aria-label',v.muted?'開啟聲音':'關閉聲音');if(!v.muted&&v.paused)v.play()});
+const p=v.play();if(p&&p.catch)p.catch(()=>{});})();
+</script>
+<div class="pic-lb" id="picLb" aria-hidden="true"><button aria-label="關閉">×</button><img alt=""></div>
+<script>
+/* 漫遊楓樹坑：圖片 hover 傾斜放大、點擊檢視 */
+(function(){
+  const lb=document.getElementById('picLb'),im=lb.querySelector('img');
+  document.querySelectorAll('.events .ev').forEach(ev=>{
+    const mo=new MutationObserver(()=>{if(ev.classList.contains('in')){setTimeout(()=>ev.classList.add('settled'),1900);mo.disconnect();}});
+    mo.observe(ev,{attributes:true,attributeFilter:['class']});
+    if(ev.classList.contains('in'))setTimeout(()=>ev.classList.add('settled'),1900);
+    ev.querySelector('.pic').addEventListener('click',e=>{
+      const m=/url\(["']?(.+?)["']?\)/.exec(getComputedStyle(e.currentTarget).backgroundImage);if(!m)return;
+      im.src=m[1];lb.classList.add('open');lb.setAttribute('aria-hidden','false');
+    });
+  });
+  const cl=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true')};
+  lb.addEventListener('click',cl);addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+})();
+</script><div class="book" id="book" aria-hidden="true">
+  <button class="book-x" id="bookX">← 返回</button>
+  <div class="book-in">
+    <h2>選擇活動類型</h2>
+    <div class="bk-cards" id="bkCards"></div>
+    <div class="bk-hr"></div>
+    <div class="bk-main">
+      <div><h3 id="bkT"></h3><p class="desc" id="bkD"></p><div class="info" id="bkI"></div></div>
+      <div class="bk-side" id="bkSide"></div>
+    </div>
+    </div>
+    <div class="bk-hr"></div>
+    <div class="bk-note">
+      <h3>活動須知</h3>
+      <b>1. 報名與成團規範</b><ul><li>活動採預約制，請於活動日前 5 天完成線上報名與匯款。</li><li>滿 10 人即可成團（未滿人數將提前通知改期或全額退費）；歡迎學校、企業及團體另行洽詢包場時段。</li></ul>
+      <b>2. 穿著與隨身物品建議</b><ul><li>田間小徑泥土較為鬆軟，請穿著輕便耐髒的長袖、長褲，並搭配防滑包鞋或雨鞋。</li><li>請自備環保水壺、遮陽帽、防曬用品、防蚊液及個人常備藥品；現場備有飲水機可供補充水分。</li></ul>
+      <b>3. 天候與改期說明</b><ul><li>農田體驗受自然天候影響較大，若遇豪雨、颱風等不可抗力因素，將於活動前一日通知延期或辦理全額退費。</li><li>若為毛毛雨且不影響安全，活動將照常舉行，請自備輕便雨衣。</li></ul>
+      <b>4. 友善環境與安全公約</b><ul><li>園區堅持友善農法，生態豐富，巡田時請遵循導覽人員引導，切勿隨意摘採作物、捕捉昆蟲或踐踏田埂。</li><li>體驗期間請留意腳步安全，隨行孩童需由家長全程陪同照護。</li></ul>
+    </div>
+    <div class="bk-foot"><div>聯絡資訊:<br>桃園市龜山區楓樹里中坑街 106 號<br>電話:0988-866-271<br>電子郵件:fullecofarm@yahoo.com.tw</div><small>Copyright © 2026 好楓戶農家 All Rights Reserved.</small></div>
+  </div>
+</div><script>
+/* 預約導覽頁 */
+(function(){
+  const A=[
+   {n:'楓樹坑慢旅',img:'IMG_6695.jpeg',full:false,d:'水稻插秧體驗、巡田與水田管理、撿拾福壽螺、稻米收割、傳統打穀體驗、認識季節性農作物。透過實際參與耕作，了解稻米從種植到收成的過程，建立對食物與土地的認識。',
+    i:['主題：從插秧到收割！水田耕作與食農生態體驗','活動內容：體驗水稻插秧、巡田與水田管理、撿拾福壽螺、稻米收割、傳統打穀體驗及認識季節性農作物。透過實際參與耕作，深入了解稻米從種植到收成的完整過程，建立對食物與土地的認識。','活動時長：全程約 3 小時','適合對象：親子家庭、喜歡自然生態與食農教育的朋友、企業／學校團體','體驗費用：每人 500 元（12 歲以下免費）','體驗地點：好楓戶農家（桃園市龜山區楓樹坑）']},
+   {n:'農村手作',img:'79D31F35-3ECE-4020-9EFB-433E50DE4BF1.jpg',full:true,d:'稻草按摩拍打棒、祈福稻草魚、稻草創意吊飾、稻草拼貼春聯、稻草手抄紙、稻殼抱枕。利用農業生產後留下的稻草及稻殼進行再創作，將農業剩餘資材轉化為生活用品，傳遞循環利用的觀念。',
+    i:['主題：稻草與稻殼的再生創作','活動內容：稻草按摩拍打棒、祈福稻草魚、稻草創意吊飾、稻草拼貼春聯、稻草手抄紙、稻殼抱枕等手作。','活動時長：全程約 3 小時','適合對象：親子家庭、喜歡手作與永續生活的朋友、企業／學校團體','體驗費用：每人 500 元（12 歲以下免費）','體驗地點：好楓戶農家（桃園市龜山區楓樹坑）']},
+   {n:'米食與料理體驗',img:'77D9D8EA-072A-4CBF-AF6B-63CF0B3DAA6C.jpg',full:true,d:'彩色糯米米飯塔 DIY、農產品料理教學、全穀糙米飲食教育、在地當季食材認識。透過料理及飲食活動，認識農產品的特色，建立健康飲食與珍惜食物的觀念。',
+    i:['主題：從米飯到餐桌的食農教育','活動內容：彩色糯米米飯塔 DIY、農產品料理教學、全穀糙米飲食教育、在地當季食材認識。','活動時長：全程約 3 小時','適合對象：親子家庭、喜歡料理與食農教育的朋友、企業／學校團體','體驗費用：每人 500 元（12 歲以下免費）','體驗地點：好楓戶農家（桃園市龜山區楓樹坑）']}
+  ];
+  const bk=document.getElementById('book'),box=document.getElementById('bkCards'),side=document.getElementById('bkSide');
+  const PAY='請在預訂後的 30 分鐘內完成付款，付款完成才算預訂成功，超時未付款系統將自動取消預訂。';
+  const PRICE=500;const S={act:0,n:'',kids:'0',date:null,time:'',mon:null,f:{name:'',tel:'',mail:'',tax:'',lang:'不需要',note:''},ck:[false,false,false]};
+  const WD=['日','一','二','三','四','五','六'],TIMES=['09:00','13:30'];
+  let step=1,cur=0;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  function show(k){
+    cur=S.act=k;const a=A[k];
+    [...box.children].forEach((c,j)=>c.classList.toggle('sel',j===k));
+    document.getElementById('bkT').textContent=a.n;document.getElementById('bkD').textContent=a.d;
+    document.getElementById('bkI').innerHTML='<b>【活動資訊總覽】</b><ul>'+a.i.map(s=>{const p=s.split('：');return '<li>'+(p.length>1?p[0]+'： '+p.slice(1).join('：'):s)+'</li>'}).join('')+'</ul>';
+    S.date=null;S.time='';if(step>1)step=1;render();
+  }
+  function head(t){return '<div class="hd"><span>'+t+'</span><span>'+step+'/5</span></div>'}
+  function acts(prev,next,label){return '<div class="acts">'+(prev?'<button class="prev" data-a="prev">上一步</button>':'')+'<button class="'+(prev?'':'only')+'" data-a="next">'+(label||'下一步')+'</button></div><div class="msg" id="bkMsg"></div>'}
+  function render(){
+    const a=A[cur];let h='';
+    if(step===1){
+      h=head('選擇品項')+'<div class="row"><span>活動:</span><span>'+a.n+'</span></div><div class="row"><span>預約人數:</span><select id="fN"><option value="">---</option>'+Array.from({length:28},(_,i)=>'<option value="'+(i+3)+'"'+(S.n==i+3?' selected':'')+'>'+(i+3)+' 人</option>').join('')+'</select></div><div class="row"><span>12 歲以下:</span><select id="fK">'+Array.from({length:21},(_,i)=>'<option value="'+i+'"'+(S.kids==i?' selected':'')+'>'+(i?i+' 人（免費）':'0 人')+'</option>').join('')+'</select></div><div class="sum"><span>費用</span><span>NT$'+PRICE+' / 人（12 歲以下免費）</span></div><div class="sum"><b>總計</b><b id="bkTot">'+(S.n?'NT$'+(S.n*PRICE).toLocaleString():'—')+'</b></div><div class="pay">'+PAY+'</div>'+acts(false,true);
+    }else if(step===2){
+      const m=S.mon||(S.mon=new Date(Math.max(+new Date(2027,0,1),+new Date())));m.setDate(1);
+      const y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1).getDay(),dim=new Date(y,mo+1,0).getDate(),min=new Date();min.setHours(0,0,0,0);min.setDate(min.getDate()+3);
+      let g=['日','一','二','三','四','五','六'].map(x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(first);
+      for(let d=1;d<=dim;d++){
+        const dt=new Date(y,mo,d),st=window.calStatus?window.calStatus(y,mo+1,d):'',dis=dt<min||st;
+        g+='<button class="'+st+(S.date===iso(dt)?' on':'')+'" '+(dis?'disabled':'')+' data-d="'+iso(dt)+'" title="'+(st==='b'?'已被預約':st==='r'?'休息日':'')+'">'+d+'</button>';
+      }
+      h=head('選擇時段')+'<div class="mon"><button data-a="pm">‹</button><b>'+y+' 年 '+(mo+1)+' 月</b><button data-a="nm">›</button></div><div class="cg">'+g+'</div>'
+       +(S.date?'<div class="tm">'+TIMES.map(x=>'<button class="'+(S.time===x?'on':'')+'" data-t="'+x+'">'+x+'</button>').join('')+'</div>':'')
+       +'<div class="sum"><span>時段 (Asia/Taipei)</span><span>'+(S.date?S.date+(S.time?' '+S.time:''):'尚未選擇')+'</span></div>'+acts(true,true);
+    }else if(step===3){
+      const f=S.f;
+      h=head('預約資料')+'<div class="tx"><b>聯繫方式</b></div><div class="fr"><label>姓名</label><input id="fName" placeholder="必填" value="'+esc(f.name)+'"><label>手機</label><input id="fTel" placeholder="+886 必填" value="'+esc(f.tel)+'"><label>Email</label><input id="fMail" placeholder="必填" value="'+esc(f.mail)+'"><label>統一編號</label><input id="fTax" value="'+esc(f.tax)+'"><label>語言協助</label><select id="fLang">'+['不需要','英語','日語'].map(x=>'<option'+(f.lang===x?' selected':'')+'>'+x+'</option>').join('')+'</select><label>備註</label><textarea id="fNote">'+esc(f.note)+'</textarea></div>'+acts(true,true);
+    }else if(step===4){
+      const q=['我已詳閱並同意相關活動須知、退款政策。','我已滿法定成年，並知悉未成年者須攜帶監護人事先簽署之同意文件或由監護人陪同。','我知悉活動地點為好楓戶農家（桃園市龜山區楓樹里中坑街 106 號），田間路徑不平，請穿著合適服裝與鞋子。'];
+      h=head('行前問卷')+q.map((x,i)=>'<label class="ck"><input type="checkbox" data-c="'+i+'"'+(S.ck[i]?' checked':'')+'><span>'+x+'</span></label>').join('')+acts(true,true);
+    }else if(step===5){
+      h=head('最後確認')+'<div class="tx"><b>'+a.n+'</b></div><div class="sum"><span>'+S.date+' '+S.time+' ~ '+(S.time==='09:00'?'12:00':'16:30')+'</span><span>(Asia/Taipei)</span></div><div class="sum"><span>預約人數</span><span>'+S.n+' 人'+(+S.kids?'＋12 歲以下 '+S.kids+' 人':'')+'</span></div><div class="sum"><b>總計</b><b>NT$'+(S.n*PRICE).toLocaleString()+'</b></div><div class="sum"><span>聯絡人</span><span>'+esc(S.f.name)+'</span></div><div class="tx"><b>預約規範</b></div><details><summary>退款政策</summary><p>活動採預約制，請於活動日前 5 天完成線上報名與匯款；未滿 10 人將提前通知改期或全額退費；遇豪雨、颱風等不可抗力因素，將於活動前一日通知延期或全額退費。</p></details><details><summary>注意事項</summary><p>田間小徑泥土較為鬆軟，請穿著輕便耐髒的長袖、長褲與防滑鞋；請自備水壺、遮陽帽與防曬用品；隨行孩童需由家長全程陪同。</p></details><div class="pay">'+PAY+'</div><div class="tx" style="font-size:1vw">當點選下方按鈕送出預約，即表示您已了解並同意上述的預約規範。</div>'+acts(true,true,'送出');
+    }else{
+      h='<div class="ok">預約資料已送出！<br>請在 30 分鐘內完成付款，付款完成才算預訂成功。<br><small style="opacity:.6">（付款流程尚未串接）</small></div><div class="acts"><button class="only" data-a="again">回到選擇活動</button></div>';
+    }
+    side.innerHTML=h;
+  }
+  function msg(s){const m=document.getElementById('bkMsg');if(m)m.textContent=s}
+  side.addEventListener('input',e=>{const i=e.target.id;if(i==='fN'){S.n=e.target.value;const tt=document.getElementById('bkTot');if(tt)tt.textContent=S.n?'NT$'+(S.n*PRICE).toLocaleString():'—';}if(i==='fK')S.kids=e.target.value;if(i==='fName')S.f.name=e.target.value;if(i==='fTel')S.f.tel=e.target.value;if(i==='fMail')S.f.mail=e.target.value;if(i==='fTax')S.f.tax=e.target.value;if(i==='fLang')S.f.lang=e.target.value;if(i==='fNote')S.f.note=e.target.value;if(e.target.dataset.c!==undefined)S.ck[e.target.dataset.c]=e.target.checked;});
+  side.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){S.date=b.dataset.d;S.time='';render();return}
+    if(b.dataset.t){S.time=b.dataset.t;render();return}
+    const a=b.dataset.a;if(!a)return;
+    if(a==='pm'||a==='nm'){S.mon.setMonth(S.mon.getMonth()+(a==='pm'?-1:1));render();return}
+    if(a==='again'){step=1;S.date=null;S.time='';render();return}
+    if(a==='prev'){step--;render();return}
+    if(A[cur].full){msg('此活動目前預約已滿，請改選其他活動');return}
+    if(step===1&&!S.n){msg('請先選擇預約人數（3 人以上）');return}
+    if(step===2&&!(S.date&&S.time)){msg('請選擇日期與時段');return}
+    if(step===3){const f=S.f;if(!f.name.trim()||!f.tel.trim()||!/^\S+@\S+\.\S+$/.test(f.mail)){msg('請填寫姓名、手機與正確的 Email');return}}
+    if(step===4&&!S.ck.every(Boolean)){msg('請勾選全部同意項目');return}
+    step++;render();
+  });
+  A.forEach((a,k)=>{
+    const c=document.createElement('div');c.className='bk-card';c.tabIndex=0;
+    c.innerHTML='<div class="ph p'+k+'"><em>⏱ 3小時</em></div><h3>'+a.n+'</h3><p><img src="img/icon-people.png" alt="">3人(含)以上</p><p><img src="img/icon-calendar.png" alt="">3天以前預約</p><button class="go'+(a.full?' full':'')+'">'+(a.full?'預約已滿':'預約')+'</button>';
+    c.addEventListener('click',e=>{show(k);if(!a.full&&e.target.classList.contains('go'))document.querySelector('.bk-hr').scrollIntoView({behavior:'smooth'});});
+    box.appendChild(c);
+  });
+  show(0);  const op=()=>{bk.classList.add('open');bk.setAttribute('aria-hidden','false');bk.scrollTop=0;document.documentElement.style.overflow='hidden'};
+  const cl=()=>{bk.classList.remove('open');bk.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''};
+  document.getElementById('bookX').addEventListener('click',cl);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&bk.classList.contains('open'))cl()});
+  document.addEventListener('click',e=>{const a=e.target.closest('a.cta,a.slot');if(a){e.preventDefault();op();}});
+})();
+</script><script>
+/* 右上「預約導覽」滾到時節日曆時淡出，日曆中的按鈕淡入；離開後相反 */
+(function(){
+  const cta=document.querySelector('.cta'),sl=document.querySelector('#calNext a.slot');
+  if(!cta||!sl||matchMedia('(max-width:768px)').matches)return;
+  cta.style.transition='transform .2s,box-shadow .2s,background .3s,color .3s,opacity .5s';sl.style.transition='opacity .5s,transform .2s';
+  let on=null,raf=0;
+  function go(){
+    raf=0;const r=sl.getBoundingClientRect(),H=innerHeight;
+    const want=r.top<H*.7;
+    if(want===on)return;on=want;
+    cta.style.opacity=want?'0':'';cta.style.pointerEvents=want?'none':'';
+    sl.style.visibility='visible';sl.style.opacity=want?'1':'0';sl.style.pointerEvents=want?'':'none';
+  }
+  sl.style.opacity='0';sl.style.visibility='visible';
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(go)},{passive:true});
+  go();
+})();
+</script></body>
+</html>

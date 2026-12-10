@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於好楓戶 | 好楓戶農家 Full Eco-Farm</title>
+<style>
+:root{--g:#4a6b34;--g-d:#34501f;--g-light:#5d7c47;--cream:#fffdf7;--yellow:#f5d04f;--ink:#1f2b17;--line:rgba(74,107,52,.28);--ph:#e6e9dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* ===== 頂部列 ===== */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.2vw 3vw;mix-blend-mode:normal;transition:background .3s,box-shadow .3s}
+.top.s{background:rgba(255,253,247,.92);backdrop-filter:blur(.6vw);-webkit-backdrop-filter:blur(.6vw);box-shadow:0 .1vw 0 var(--line)}
+.top .brand{display:flex;align-items:center;gap:.9vw;font-weight:800;font-size:1.45vw;color:var(--g)}
+.top .brand img{height:3.4vw;border-radius:50%}
+.top .brand small{display:block;font-size:.8vw;font-weight:600;letter-spacing:.06em;opacity:.8}
+.top nav{display:flex;gap:2.4vw;align-items:center;font-size:1.1vw;font-weight:600;color:var(--g)}
+.top nav a.t{position:relative;padding:.3vw 0}
+.top nav a.t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.12vw;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.top nav a.t:hover::after{transform:none}
+.top .go{height:3vw;padding:0 1.5vw;border-radius:.6vw;background:var(--g);color:var(--yellow);display:flex;align-items:center;font-weight:700;font-size:1.2vw;letter-spacing:.05em;box-shadow:0 .2vw 0 rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.top .go:hover{transform:translateY(-.2vw);box-shadow:0 .5vw .9vw rgba(0,0,0,.25)}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100vh;padding:9vw 3vw 3vw;display:flex;flex-direction:column;justify-content:flex-end;background:var(--g);color:#fff;overflow:hidden}
+.hero .eyebrow{font-size:1.1vw;font-weight:700;letter-spacing:.4em;color:var(--yellow)}
+.hero h1{font-size:13.5vw;line-height:1;font-weight:800;letter-spacing:.02em;margin:1.2vw 0 2.4vw;white-space:nowrap}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top}
+.hero h1 span b{display:inline-block;font-weight:inherit;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .2s)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;border-top:.1vw solid rgba(255,255,255,.4);padding-top:1.6vw}
+.hero .lead{font-size:2.1vw;font-weight:500;line-height:1.6;letter-spacing:.08em;max-width:46vw}
+.hero .meta{display:flex;gap:3.5vw;font-size:1.05vw;line-height:1.9;letter-spacing:.06em;opacity:.92}
+.hero .meta b{display:block;color:var(--yellow);font-size:.9vw;letter-spacing:.3em;font-weight:700}
+.hero .scroll{position:absolute;right:3vw;top:9vw;writing-mode:vertical-rl;font-size:.95vw;letter-spacing:.4em;color:var(--yellow)}
+.hero .scroll::after{content:"";display:block;width:.1vw;height:5vw;margin:1vw auto 0;background:var(--yellow);transform-origin:top;animation:ln 2s ease-in-out infinite}
+@keyframes up{to{transform:none}}
+@keyframes ln{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ===== 圖片框（留白待補） ===== */
+.ph{position:relative;background:var(--ph);border-radius:.3vw;overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(74,107,52,.55);font-size:1.05vw;letter-spacing:.3em;font-weight:600}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 1.1vw,rgba(74,107,52,.05) 1.1vw 1.2vw)}
+.ph span{position:relative}
+.ph.dark{background:#3d5a2b;color:rgba(255,255,255,.6)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ph.has::before{display:none}
+.ph.has:hover img{transform:scale(1.04)}
+.hero .bg{position:absolute;inset:0;z-index:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.08);animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,62,26,.5) 0%,rgba(40,62,26,.25) 38%,rgba(40,62,26,.82) 100%)}
+.hero>*:not(.bg){position:relative;z-index:1}
+.hero>.scroll{position:absolute}
+@keyframes zoom{to{transform:none}}
+
+/* ===== 章節 ===== */
+.sec{position:relative;display:grid;grid-template-columns:30vw 1fr;gap:0 4vw;padding:8vw 3vw 6vw;border-top:.1vw solid var(--line)}
+.sec .side{position:sticky;top:7vw;align-self:start}
+.sec .no{font-size:1vw;font-weight:700;letter-spacing:.3em;color:var(--g-light)}
+.sec h2{font-size:3.6vw;line-height:1.25;font-weight:800;color:var(--g);margin-top:.8vw;letter-spacing:.04em}
+.sec .en{display:block;margin-top:1vw;font-size:1vw;letter-spacing:.2em;color:var(--g-light);font-weight:600}
+.sec .body{min-width:0}
+.sec .big{font-size:2.15vw;line-height:1.75;font-weight:500;color:var(--g-d);letter-spacing:.03em}
+.sec .big em{font-style:normal;background:linear-gradient(transparent 62%,rgba(245,208,79,.65) 62%)}
+.sec p.t{font-size:1.2vw;line-height:2;color:#3c4a31;letter-spacing:.03em}
+.sec .gap{height:4vw}
+.sec .ph.w{aspect-ratio:16/7;margin-bottom:4.4vw}
+.sec .ph.q{aspect-ratio:4/3}
+h3{font-size:1.6vw;font-weight:800;color:var(--g);letter-spacing:.05em;margin-bottom:1.4vw;display:flex;align-items:center;gap:1vw}
+h3::before{content:"/";color:var(--yellow);-webkit-text-stroke:.05vw var(--g)}
+
+/* 時間軸 */
+.tl li{display:grid;grid-template-columns:9vw 1fr;gap:2vw;padding:1.7vw 0;border-top:.1vw solid var(--line);transition:padding-left .4s cubic-bezier(.2,.7,.2,1)}
+.tl li:last-child{border-bottom:.1vw solid var(--line)}
+.tl li:hover{padding-left:1.2vw}
+.tl .y{font-size:2.2vw;font-weight:800;color:var(--g);letter-spacing:.02em;line-height:1.1}
+.tl .y.s{font-size:1.5vw;line-height:1.5}
+.tl b{display:block;font-size:1.35vw;color:var(--g-d);margin-bottom:.3vw}
+.tl span{font-size:1.15vw;line-height:1.9;color:#3c4a31}
+
+/* 好楓戶名稱 */
+.name{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
+.name div{border:.1vw solid var(--line);border-radius:.5vw;padding:1.6vw 1.4vw 1.8vw;background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.name div:hover{transform:translateY(-.5vw);background:var(--g);color:#fff}
+.name .c{font-size:4.2vw;line-height:1;font-weight:800;color:var(--g);transition:color .3s}
+.name div:hover .c{color:var(--yellow)}
+.name p{font-size:1.05vw;line-height:1.8;margin-top:1vw}
+
+/* 表格 */
+.tb{width:100%;border-collapse:collapse}
+.tb th{font-size:.95vw;letter-spacing:.25em;text-align:left;color:var(--g-light);font-weight:700;padding:0 0 1vw}
+.tb td{font-size:1.2vw;line-height:1.8;padding:1.2vw 1.5vw 1.2vw 0;border-top:.1vw solid var(--line);vertical-align:top;color:#3c4a31}
+.tb td:first-child{width:30%;font-weight:700;color:var(--g-d)}
+.tb tr:last-child td{border-bottom:.1vw solid var(--line)}
+.tb tbody tr{transition:background .25s}
+.tb tbody tr:hover{background:rgba(245,208,79,.16)}
+
+/* 三不一沒有 */
+.no4{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4vw}
+.no4 li{position:relative;padding:1.7vw 1.8vw;border-radius:.5vw;background:var(--g);color:#fff;overflow:hidden}
+.no4 li b{display:block;font-size:1.6vw;color:var(--yellow);letter-spacing:.06em}
+.no4 li span{display:block;margin-top:.5vw;font-size:1.1vw;line-height:1.7;opacity:.92}
+.no4 li i{position:absolute;right:1.2vw;top:.3vw;font-style:normal;font-size:5vw;font-weight:800;color:rgba(255,255,255,.1)}
+
+/* 場地：5 區 */
+.zone li{display:grid;grid-template-columns:3vw 1fr;gap:1.4vw;padding:1.5vw 0;border-top:.1vw solid var(--line)}
+.zone li:last-child{border-bottom:.1vw solid var(--line)}
+.zone i{font-style:normal;font-weight:800;color:var(--g-light);font-size:1.1vw;letter-spacing:.1em;padding-top:.3vw}
+.zone b{display:block;font-size:1.35vw;color:var(--g-d)}
+.zone span{display:block;margin-top:.3vw;font-size:1.15vw;line-height:1.85;color:#3c4a31}
+
+/* 數字 */
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+.stat div{border-top:.15vw solid var(--g);padding-top:1.1vw}
+.stat b{display:block;font-size:4.6vw;line-height:1.05;font-weight:800;color:var(--g);letter-spacing:.01em}
+.stat b small{font-size:1.5vw;margin-left:.3vw}
+.stat span{display:block;margin-top:.5vw;font-size:1.05vw;letter-spacing:.12em;color:#3c4a31}
+
+/* 標籤 */
+.tags{display:flex;flex-wrap:wrap;gap:.8vw}
+.tags li{padding:.6vw 1.3vw;border:.1vw solid var(--g);border-radius:3vw;font-size:1.1vw;color:var(--g);font-weight:600;transition:background .25s,color .25s}
+.tags li:hover{background:var(--g);color:var(--yellow)}
+
+/* 產品卡 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+.card{display:flex;flex-direction:column;gap:1.2vw}
+.card .ph{aspect-ratio:4/5}
+.card h4{font-size:1.5vw;color:var(--g);letter-spacing:.05em}
+.card b{display:block;font-size:1.02vw;color:var(--g-d);line-height:1.7;margin-bottom:.3vw}
+.card p{font-size:1.02vw;line-height:1.85;color:#3c4a31}
+.card dl{margin-top:.6vw;font-size:.95vw;line-height:1.7;color:#3c4a31;border-top:.1vw solid var(--line)}
+.card dl div{display:grid;grid-template-columns:5.2vw 1fr;gap:.6vw;padding:.55vw 0;border-bottom:.1vw solid var(--line)}
+.card dt{font-weight:700;color:var(--g-d)}
+
+/* 得獎 */
+.award{background:var(--g);color:#fff;border-radius:.6vw;padding:3vw 3vw 2.6vw;position:relative;overflow:hidden}
+.award .yr{font-size:7vw;line-height:1;font-weight:800;color:var(--yellow)}
+.award h3{color:#fff;margin:1.2vw 0 1.2vw}
+.award h3::before{-webkit-text-stroke:0}
+.award li{font-size:1.2vw;line-height:2;opacity:.95}
+.award li b{display:inline-block;width:6.4em;color:var(--yellow);font-weight:600;letter-spacing:.1em}
+.award small{display:block;margin-top:1.4vw;font-size:.85vw;line-height:1.7;opacity:.7}
+
+/* ===== footer ===== */
+.cta-end{padding:7vw 3vw 6vw;background:var(--g);color:#fff;border-top:.1vw solid var(--line);text-align:center}
+.cta-end h2{font-size:5.2vw;font-weight:800;letter-spacing:.06em;color:var(--yellow)}
+.cta-end p{font-size:1.4vw;letter-spacing:.1em;margin:1.4vw 0 2.6vw;opacity:.92}
+.btn{display:inline-flex;align-items:center;gap:1vw;height:5.4vw;padding:0 3.6vw;border-radius:1.6vw;background:var(--yellow);color:var(--g);font-size:1.8vw;font-weight:800;letter-spacing:.12em;box-shadow:0 .3vw 0 #c9a82a,0 .8vw 1.4vw rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-.3vw);box-shadow:0 .6vw 0 #c9a82a,0 1.2vw 1.8vw rgba(0,0,0,.3)}
+.btn svg{width:1.9vw;height:1.9vw;transition:transform .3s}
+.btn:hover svg{transform:translateX(.5vw)}
+footer{position:relative;background:var(--g);color:#fff;padding:3vw 3vw 2.6vw;border-top:.1vw solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:3vw;font-size:1.2vw;line-height:2}
+footer a:hover{color:var(--yellow)}
+
+/* ===== 進場 ===== */
+.rv{opacity:0;transform:translateY(2.6vw);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.sec .side{opacity:0;transform:translateY(1.6vw);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.sec.in .side{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.sec .side{opacity:1;transform:none;transition:none}.hero h1 span b{transform:none;animation:none}.hero .scroll::after{animation:none}}
+
+/* ===== 平板／手機 ===== */
+@media (max-width:900px){
+  .top{padding:3vw 4vw}
+  .top .brand{font-size:4.2vw;gap:2.4vw}.top .brand img{height:10vw}.top .brand small{font-size:2.4vw}
+  .top nav a.t{display:none}
+  .top .go{height:9vw;padding:0 4vw;font-size:3.6vw;border-radius:1.6vw}
+  .hero{padding:26vw 5vw 6vw;min-height:92vh}
+  .hero .eyebrow{font-size:3vw}
+  .hero h1{font-size:19vw;margin:3vw 0 6vw;white-space:normal}
+  .hero .row{flex-direction:column;align-items:flex-start;gap:5vw;padding-top:4vw}
+  .hero .lead{font-size:4.8vw;max-width:none}
+  .hero .meta{font-size:3.2vw;gap:8vw}.hero .meta b{font-size:2.6vw}
+  .hero .scroll{display:none}
+  .ph{font-size:3.2vw}
+  .sec{grid-template-columns:1fr;padding:14vw 5vw 12vw}
+  .sec .side{position:static;margin-bottom:8vw}
+  .sec .no{font-size:3vw}.sec h2{font-size:9vw;margin-top:2vw}.sec .en{font-size:3vw;margin-top:2vw}
+  .sec .big{font-size:5vw}
+  .sec p.t{font-size:3.8vw}
+  .sec .gap{height:9vw}
+  .sec .ph.w{margin-bottom:9vw;aspect-ratio:4/3}
+  h3{font-size:4.8vw;margin-bottom:3.5vw;gap:2vw}
+  .tl li{grid-template-columns:1fr;gap:1.5vw;padding:4.5vw 0}
+  .tl .y{font-size:7vw}.tl .y.s{font-size:4.6vw}.tl b{font-size:4.2vw}.tl span{font-size:3.6vw}
+  .name{grid-template-columns:repeat(2,1fr);gap:3vw}
+  .name div{padding:4vw}.name .c{font-size:12vw}.name p{font-size:3.2vw}
+  .tb th{font-size:2.8vw}.tb td{font-size:3.6vw;padding:3vw 3vw 3vw 0}.tb td:first-child{width:36%}
+  .no4{grid-template-columns:1fr;gap:3vw}.no4 li{padding:5vw}.no4 li b{font-size:4.8vw}.no4 li span{font-size:3.5vw}.no4 li i{font-size:14vw}
+  .zone li{grid-template-columns:8vw 1fr;gap:3vw;padding:4vw 0}.zone i{font-size:3.2vw}.zone b{font-size:4.2vw}.zone span{font-size:3.6vw}
+  .stat{gap:3vw}.stat b{font-size:11vw}.stat b small{font-size:3.6vw}.stat span{font-size:3vw}
+  .tags li{font-size:3.4vw;padding:2vw 4vw}.tags{gap:2vw}
+  .cards{grid-template-columns:1fr;gap:9vw}.card{gap:3vw}.card h4{font-size:5vw}.card b,.card p{font-size:3.6vw}.card dl{font-size:3.3vw}.card dl div{grid-template-columns:20vw 1fr}
+  .award{padding:8vw 6vw}.award .yr{font-size:20vw}.award li{font-size:3.6vw}.award small{font-size:2.8vw}
+  .cta-end{padding:18vw 5vw}.cta-end h2{font-size:12vw}.cta-end p{font-size:4vw;margin:4vw 0 8vw}
+  .btn{height:15vw;padding:0 10vw;border-radius:4vw;font-size:5vw;gap:2.5vw}.btn svg{width:5.5vw;height:5.5vw}
+  footer{flex-direction:column;font-size:3.6vw;padding:8vw 5vw;gap:4vw}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="回到首頁"><img src="img/logo-circle.png" alt=""><span>好楓戶<small>Full Eco-Farm</small></span></a>
+  <nav>
+    <a class="t" href="#s1">品牌介紹</a>
+    <a class="t" href="#s2">曉君老師</a>
+    <a class="t" href="#s3">場地環境</a>
+    <a class="t" href="#s4">品牌研究</a>
+    <a class="t" href="#s5">農產品</a>
+    <a class="t" href="#s6">得獎認證</a>
+    <a class="go" href="index.html">返回首頁</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="bg"><img src="img/about-1.jpg" alt="走在楓樹坑的稻田間"></div>
+  <div class="scroll">SCROLL</div>
+  <span class="eyebrow">ABOUT FULL ECO-FARM</span>
+  <h1 aria-label="關於好楓戶"><span><b style="--i:0">關</b></span><span><b style="--i:1">於</b></span><span><b style="--i:2">好</b></span><span><b style="--i:3">楓</b></span><span><b style="--i:4">戶</b></span></h1>
+  <div class="row">
+    <p class="lead">好好種田，好好吃飯，好好過生活。</p>
+    <div class="meta">
+      <div><b>LOCATION</b>桃園市龜山區<br>楓樹里楓樹坑</div>
+      <div><b>FOUNDED</b>2012 年<br>黃家三代共同經營</div>
+      <div><b>FOCUS</b>友善農耕・食農教育<br>環境教育・地方文化</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 品牌介紹 -->
+<section class="sec" id="s1">
+  <div class="side"><div class="no">01 /</div><h2>品牌介紹</h2><span class="en">BRAND STORY</span></div>
+  <div class="body">
+    <div class="ph w has rv"><img src="img/about-2.jpg" alt="稻米養成記體驗田看板" style="object-position:50% 62%"></div>
+    <p class="big rv">位於桃園市龜山區楓樹里的楓樹坑，由黃家三代共同經營，承襲<em>祖先留下的百年農地</em>，以水稻耕作為主，並種植多樣的季節性蔬果。</p>
+    <div class="gap"></div>
+    <p class="t rv">2012 年建立「好楓戶農家」品牌，透過友善農耕、食農教育、環境教育及地方文化保存，實踐人與自然共生的生活方式，讓來訪者重新認識土地、食物與生活之間的關係。</p>
+    <div class="gap"></div>
+    <h3 class="rv">品牌名稱由來</h3>
+    <p class="t rv" style="margin-bottom:2vw">「好楓戶」取自台灣國語「好豐富」的諧音，同時結合所在地「楓樹坑」的地方特色，象徵一戶對土地友善的農家。</p>
+    <div class="name">
+      <div class="rv" style="--d:.0s"><span class="c">好</span><p>友善耕作、善待環境。</p></div>
+      <div class="rv" style="--d:.08s"><span class="c">楓</span><p>楓樹坑的地方文化與土地連結。</p></div>
+      <div class="rv" style="--d:.16s"><span class="c">戶</span><p>以家庭為核心的農村生活。</p></div>
+      <div class="rv" style="--d:.24s"><span class="c">豐</span><p>好豐富——豐富的生態、農作物與生活體驗。</p></div>
+    </div>
+    <div class="gap"></div>
+    <h3 class="rv">農家歷史與發展</h3>
+    <ul class="tl">
+      <li class="rv"><span class="y s">早期</span><div><b>百年土地傳承</b><span>黃家世代於楓樹坑生活，以水稻種植為主要農業活動，保留傳統農村生活與耕作地景。</span></div></li>
+      <li class="rv"><span class="y">2012</span><div><b>返鄉與品牌成立</b><span>黃曉君返鄉從事農業，與家人建立好楓戶農家，逐步推動農田轉型及友善農法。</span></div></li>
+      <li class="rv"><span class="y">2017</span><div><b>地方社區營造</b><span>結合農村觀光、社區歷史及學校資源，並透過楓樹坑新聞網記錄地方故事。</span></div></li>
+      <li class="rv"><span class="y">2018</span><div><b>地方產業串聯</b><span>桃園市楓茶米休閒農業發展協會成立，與好楓戶農家共同推動地方農村發展。</span></div></li>
+      <li class="rv"><span class="y">2019</span><div><b>環境教育與文化保存</b><span>串聯大學及地方團體，進行生態調查、農村歷史記錄及教育推廣。</span></div></li>
+      <li class="rv"><span class="y s">現階段</span><div><b>多元食農體驗</b><span>結合農事體驗、自然生態、稻草手作、米食料理及農產品銷售，發展兼具教育與休閒功能的農家場域。</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 曉君老師 -->
+<section class="sec" id="s2">
+  <div class="side"><div class="no">02 /</div><h2>曉君老師介紹</h2><span class="en">THE FARMER</span></div>
+  <div class="body">
+    <div class="ph w has rv" style="aspect-ratio:16/10"><img src="img/about-3.webp" alt="黃曉君老師" style="object-position:50% 30%"></div>
+    <h3 class="rv">黃曉君（阿君老師）</h3>
+    <p class="big rv">好楓戶農家創辦人、返鄉青農。畢業於國立東華大學自然資源與環境教育學系研究所，致力於<em>友善農業、環境教育、食農教育</em>及地方社區營造。</p>
+    <div class="gap"></div>
+    <h3 class="rv">返鄉契機</h3>
+    <p class="t rv">研究所期間，老師曾提出「農業是生態殺手」的觀點，讓曉君老師開始反思傳統農業中的農藥、化學肥料與除草劑對自然環境造成的影響。</p>
+    <p class="t rv" style="margin-top:1.4vw">2012 年，她選擇回到家鄉楓樹坑，接續家族的農業經驗，透過友善農法改善農田生態，重新建立農業生產與自然環境之間的平衡。除了農業生產，她也希望透過教育與實際體驗，讓更多人了解日常飲食與土地的關係。</p>
+    <div class="gap"></div>
+    <h3 class="rv">主要投入領域</h3>
+    <table class="tb rv">
+      <thead><tr><th>領域</th><th>實踐內容</th></tr></thead>
+      <tbody>
+        <tr><td>友善農業</td><td>減少人為耕作對自然環境的破壞</td></tr>
+        <tr><td>食農教育</td><td>認識食物來源、農作過程與飲食文化</td></tr>
+        <tr><td>環境教育</td><td>推廣生物多樣性與生態保育</td></tr>
+        <tr><td>社區營造</td><td>保存楓樹坑地方歷史及農村文化</td></tr>
+        <tr><td>四健教育</td><td>擔任四健會義務指導員，推廣農村青年教育</td></tr>
+        <tr><td>農事體驗</td><td>帶領親子、學生及團體認識農業</td></tr>
+      </tbody>
+    </table>
+    <div class="gap"></div>
+    <h3 class="rv">經營理念：三不一沒有</h3>
+    <p class="t rv" style="margin-bottom:2vw">好楓戶農家提倡「三不一沒有」的生活與耕作原則。</p>
+    <ul class="no4">
+      <li class="rv"><i>1</i><b>不長途運輸</b><span>地產地銷，降低食物里程。</span></li>
+      <li class="rv" style="--d:.08s"><i>2</i><b>不過度包裝</b><span>減少不必要的資源消耗。</span></li>
+      <li class="rv" style="--d:.16s"><i>3</i><b>不施用化學肥料</b><span>降低耕作對土壤與環境的負擔。</span></li>
+      <li class="rv" style="--d:.24s"><i>4</i><b>沒有農藥</b><span>維護田間生態及生物多樣性。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 場地與環境 -->
+<section class="sec" id="s3">
+  <div class="side"><div class="no">03 /</div><h2>場地與環境介紹</h2><span class="en">THE FARM</span></div>
+  <div class="body">
+    <div class="ph w has rv"><img src="img/about-4.jpg" alt="楓樹坑的稻田與山林" style="object-position:50% 60%"></div>
+    <p class="big rv">好楓戶農家位於楓樹坑的山谷聚落，周圍保有水田、梯田、山林、溪流與傳統農村景觀，仍保留<em>相對完整的農村地景</em>。</p>
+    <div class="gap"></div>
+    <p class="t rv">相較於龜山周邊高度都市化及工業化的環境，楓樹坑仍保留相對完整的農村地景。農家並非以大型遊樂設施為主的觀光農場，而是以真實農業生產場域作為教育及體驗空間。</p>
+    <div class="gap"></div>
+    <div class="stat rv">
+      <div><b>40<small>人</small></b><span>室內容納人數</span></div>
+      <div><b>40<small>人</small></b><span>戶外容納人數</span></div>
+      <div><b>預約制</b><span>參訪方式</span></div>
+    </div>
+    <div class="gap"></div>
+    <h3 class="rv">環境特色</h3>
+    <ul class="zone">
+      <li class="rv"><i>01</i><div><b>水稻田與梯田</b><span>農家的主要耕作區域，也是插秧、巡田、收割與生態觀察等活動的核心場域。</span></div></li>
+      <li class="rv"><i>02</i><div><b>季節性蔬果種植區</b><span>依照不同季節種植蔬菜、水果、山藥、南瓜、茭白筍及其他農作物。</span></div></li>
+      <li class="rv"><i>03</i><div><b>自然生態環境</b><span>保留田埂植被與石砌擋土結構，提供蛙類、鳥類、昆蟲等生物棲息空間。</span></div></li>
+      <li class="rv"><i>04</i><div><b>教育與手作空間</b><span>提供農村文化解說、手作課程、農產品料理教學及團體交流使用。</span></div></li>
+      <li class="rv"><i>05</i><div><b>季節性農村景觀</b><span>隨著耕作及休耕週期呈現不同景色，部分農田於冬季可見綠肥花卉形成的花海。</span></div></li>
+    </ul>
+    <div class="gap"></div>
+    <h3 class="rv">參訪資訊</h3>
+    <table class="tb rv">
+      <tbody>
+        <tr><td>基本設施</td><td>廁所、急救箱</td></tr>
+        <tr><td>安全措施</td><td>公共意外責任險</td></tr>
+        <tr><td>適合對象</td><td>親子家庭、學校、教育團體、一般遊客</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 04 品牌研究 -->
+<section class="sec" id="s4">
+  <div class="side"><div class="no">04 /</div><h2>品牌研究重點整理</h2><span class="en">BRAND ESSENCE</span></div>
+  <div class="body">
+    <p class="big rv">「好好種田，好好吃飯，好好過生活」這句農家原有的生活理念，很適合成為整個品牌識別及延伸設計的核心。它不僅是在講農業，也是在<em>傳遞一種生活態度</em>。</p>
+    <div class="gap"></div>
+    <table class="tb rv">
+      <thead><tr><th>品牌分析</th><th>關鍵字</th></tr></thead>
+      <tbody>
+        <tr><td>品牌核心</td><td>人與土地共生</td></tr>
+        <tr><td>品牌個性</td><td>樸實、溫暖、自然、親切</td></tr>
+        <tr><td>地方特色</td><td>楓樹、稻米、梯田、農村</td></tr>
+        <tr><td>品牌價值</td><td>永續、生態、教育、傳承</td></tr>
+        <tr><td>目標客群</td><td>親子家庭、學生、自然愛好者</td></tr>
+      </tbody>
+    </table>
+    <div class="gap"></div>
+    <h3 class="rv">視覺延伸元素</h3>
+    <ul class="tags rv">
+      <li>稻穗</li><li>田埂</li><li>水紋</li><li>楓葉</li><li>山谷</li><li>家屋</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 05 農產品 -->
+<section class="sec" id="s5">
+  <div class="side"><div class="no">05 /</div><h2>農產品介紹</h2><span class="en">PRODUCTS</span></div>
+  <div class="body">
+    <h3 class="rv">米及米製品</h3>
+    <p class="big rv" style="margin-bottom:3vw">好楓戶農家以稻米為主要農作物，搭配季節性蔬果及咖啡種植，透過<em>友善耕作、當季飲食、在地生產與消費</em>，讓農產品成為連結土地與日常生活的媒介。</p>
+    <table class="tb rv">
+      <thead><tr><th>產品</th><th>產品介紹</th></tr></thead>
+      <tbody>
+        <tr><td>白米</td><td>去除米糠層後的稻米，口感柔軟，適合日常主食。</td></tr>
+        <tr><td>糙米</td><td>保留米糠與胚芽，具有自然穀物香氣與較豐富的膳食纖維。</td></tr>
+        <tr><td>糙米米穀粉</td><td>將糙米研磨成粉，可應用於烘焙、糕點及各式米食料理。</td></tr>
+        <tr><td>糙米爆米香</td><td>以糙米製成的膨發米食，具有酥脆口感與自然米香。</td></tr>
+        <tr><td>米仔麩（米麩）</td><td>傳統米食加工品，帶有穀物香氣，可沖泡或搭配其他食材。</td></tr>
+      </tbody>
+    </table>
+    <div class="gap"></div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="ph has"><img src="img/about-5.jpg" alt="金針花"></div>
+        <h4>金針花</h4>
+        <div><b>盛開於田埂，收藏土地的四季。</b><p>種植於水田田埂旁，除了具有農業生產價值，也配合割草管理，保留生物棲息的空間。尚未綻放的花蕾可作為蔬菜，亦可乾燥加工。</p></div>
+        <dl><div><dt>別名</dt><dd>萱草、忘憂草、一日美人</dd></div><div><dt>食用部位</dt><dd>尚未綻放的花蕾</dd></div><div><dt>料理方式</dt><dd>煮湯、清炒、涼拌</dd></div></dl>
+      </article>
+      <article class="card rv" style="--d:.1s">
+        <div class="ph has"><img src="img/about-6.jpg" alt="玄米茶"></div>
+        <h4>玄米茶</h4>
+        <div><b>將稻田的香氣，融入一杯茶之中。</b><p>將米穀的焙炒香氣轉化為日常飲品，溫潤樸實的風味與好楓戶農家推廣的米食文化相互呼應，延伸稻米在生活中的不同可能性。</p></div>
+        <dl><div><dt>常見原料</dt><dd>焙炒米粒、茶葉</dd></div><div><dt>風味特色</dt><dd>穀物香、烘焙香、溫潤口感</dd></div><div><dt>飲用方式</dt><dd>熱泡、冷泡</dd></div></dl>
+      </article>
+      <article class="card rv" style="--d:.2s">
+        <div class="ph has"><img src="img/about-7.png" alt="咖啡"></div>
+        <h4>咖啡</h4>
+        <div><b>從稻田到咖啡，品味楓樹坑的在地風土。</b><p>除了稻米及季節性蔬果，也投入咖啡種植，展現小農經營的多元可能性。2025 年全國性咖啡評鑑中獲得肯定。</p></div>
+        <dl><div><dt>產地</dt><dd>桃園市龜山區楓樹坑</dd></div><div><dt>處理法</dt><dd>水洗處理法（參賽批次）</dd></div><div><dt>產品定位</dt><dd>特色農產品、精品農產伴手禮</dd></div></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 得獎與認證 -->
+<section class="sec" id="s6">
+  <div class="side"><div class="no">06 /</div><h2>得獎項目與專業認證</h2><span class="en">AWARDS</span></div>
+  <div class="body">
+    <div class="award rv">
+      <div class="yr">2025</div>
+      <h3>全國咖啡評鑑水洗處理組　優選</h3>
+      <ul>
+        <li><b>評鑑名稱</b>2025 臺灣咖啡分類分級 TCAGs 評鑑</li>
+        <li><b>參賽者</b>黃榮昌（好楓戶農家）</li>
+        <li><b>得獎組別</b>水洗處理組</li>
+        <li><b>獲獎等第</b>優選</li>
+      </ul>
+      <small>桃園市政府農業局於 2026 年 1 月 31 日龜山區農民節表彰大會新聞稿中，正式公布此得獎紀錄。</small>
+    </div>
+    <div class="gap"></div>
+    <h3 class="rv">專業認證與經歷</h3>
+    <table class="tb rv">
+      <thead><tr><th>項目</th><th>認證與經歷</th></tr></thead>
+      <tbody>
+        <tr><td>特色農業旅遊場域</td><td>收錄於台灣休閒農業發展協會特色農業旅遊場域認證網站</td></tr>
+        <tr><td>食農教育場域</td><td>收錄於農業部食農教育資訊整合平臺</td></tr>
+        <tr><td>食農教育專業人員</td><td>黃曉君，認可編號 P11311120001</td></tr>
+        <tr><td>四健教育</td><td>家族成員長期參與四健會，擔任義務指導員</td></tr>
+        <tr><td>農產品溯源</td><td>黃榮昌，農糧產品追溯編號 0301000585</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cta-end">
+  <h2>來田裡走走吧</h2>
+  <p>預約制參訪，歡迎親子家庭、學校與團體一同認識楓樹坑。</p>
+  <a class="btn" href="index.html">回到首頁<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+
+<footer>
+  <div>聯絡資訊：<br>桃園市龜山區楓樹里中坑街 106 號<br>電話：0988-866-271<br>電子郵件：fullecofarm@yahoo.com.tw</div>
+  <div style="text-align:right">好楓戶農家 Full Eco-Farm<br><a href="#top">回到頂端 ↑</a></div>
+</footer>
+
+<script>
+(function(){
+  const top=document.getElementById('top');
+  const f=()=>top.classList.toggle('s',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv,.sec').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
