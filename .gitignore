@@ -3,5 +3,3 @@ claude-status/
 claude-status-cs/
 backup-before-webview/
 priview/
-# 影片超過 GitHub 單檔 100 MB 上限，壓縮到 100 MB 以下後刪掉下一行再提交
-video/promo.mp4
