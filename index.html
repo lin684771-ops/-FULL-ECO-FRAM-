@@ -53,13 +53,13 @@ nav a:hover::before,nav a:focus-visible::before{transform:translateX(-50%) scale
 
 /* ===== hero ===== */
 /* 主視覺往下多捲一段，直到「好楓戶農家」浮水印到畫面正中央才定格，下一頁再浮上來 */
-.hero{--hh:75.4vw;--wo:7.3vw;--ext:max(0px,calc(50vh - var(--wo)));position:sticky;top:min(0px,calc(50vh - var(--hh) + var(--wo)));z-index:0;height:calc(var(--hh) + var(--ext));color:#fff;overflow:hidden}
+.hero{--ty:max(8vw,min(25.6vw,calc(100vh - 26vw)));--hh:75.4vw;--wo:7.3vw;--ext:max(0px,calc(50vh - var(--wo)));position:sticky;top:min(0px,calc(50vh - var(--hh) + var(--wo)));z-index:0;height:calc(var(--hh) + var(--ext));color:#fff;overflow:hidden}
 .hero .bg{position:absolute;left:0;top:0;width:100%;height:var(--hh);background:url("img/主視覺pro.png") center/cover no-repeat;transform-origin:75% 0;will-change:transform;pointer-events:none}
 .slide{position:absolute;left:0;top:0;width:50vw;height:100%;opacity:0;visibility:hidden;transform:translateY(.8vw);transition:opacity .6s,transform .6s,visibility .6s}
 .slide.on{opacity:1;visibility:visible;transform:none}
-.slide h1{position:absolute;left:3.5vw;top:25.6vw;font-size:4.664vw;font-weight:700;letter-spacing:.02em;line-height:1.2;text-shadow:0 .15vw .3vw rgba(0,0,0,.35),0 .3vw 1.2vw rgba(0,0,0,.4)}
-.slide p{position:absolute;left:4.1vw;top:33.2vw;width:43.6vw;font-size:1.47vw;line-height:2.05vw;font-weight:500;text-shadow:0 .1vw .25vw rgba(0,0,0,.45),0 .2vw 1vw rgba(0,0,0,.45)}
-.dots{position:absolute;left:46.8vw;top:47vw;display:flex;gap:.7vw;z-index:2}
+.slide h1{position:absolute;left:3.5vw;top:var(--ty);font-size:4.664vw;font-weight:700;letter-spacing:.02em;line-height:1.2;text-shadow:0 .15vw .3vw rgba(0,0,0,.35),0 .3vw 1.2vw rgba(0,0,0,.4)}
+.slide p{position:absolute;left:4.1vw;top:calc(var(--ty) + 7.6vw);width:43.6vw;font-size:1.47vw;line-height:2.05vw;font-weight:500;text-shadow:0 .1vw .25vw rgba(0,0,0,.45),0 .2vw 1vw rgba(0,0,0,.45)}
+.dots{position:absolute;left:46.8vw;top:calc(var(--ty) + 15.5vw);display:flex;gap:.7vw;z-index:2}
 .dots button{width:1.5vw;height:1.5vw;border-radius:50%;border:.15vw solid #fff;background:transparent;cursor:pointer;padding:0;transition:background .3s}
 .dots button.on{background:#fff}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
@@ -110,7 +110,7 @@ nav a:hover::before,nav a:focus-visible::before{transform:translateX(-50%) scale
 .visit li{position:relative;overflow:hidden;height:calc(7.3*var(--u));margin-right:calc(2.5*var(--u));display:flex;justify-content:space-between;align-items:center;padding-top:calc(.5*var(--u))}
 .visit li:last-child{margin-top:0}
 .visit li b{font-size:calc(2.728*var(--u));font-weight:400;letter-spacing:.02em}
-.visit li span{font-size:calc(1.364*var(--u));margin-right:calc(-.4*var(--u));white-space:nowrap}
+.visit li span{font-size:calc(1.364*var(--u));margin-right:0;padding-right:calc(.4*var(--u));white-space:nowrap}
 
 /* ===== 友善農業 ===== */
 .friendly{display:grid;grid-template-columns:1fr 1fr;height:calc(56.25*var(--u));background:var(--g);color:#fff}
@@ -369,9 +369,9 @@ footer .r{position:absolute;left:55vw;bottom:3.4vw;font-size:1.1vw}
 @media (min-width:769px){.logo,.cta,nav{zoom:.8}.menu-btn{transform:scale(.8);transform-origin:50% 0}}
 @media (min-width:1101px){.slide h1{font-size:3.731vw}.slide p{font-size:1.176vw;line-height:1.64vw}.dots button{width:1.2vw;height:1.2vw}.social a{width:3.36vw;height:3.36vw}}
 /* 活動與日曆頁縮小留白（內容縮小置中，區塊底色仍滿版） */
-@media (min-width:769px){.events{height:calc(84.4vw*.86)}.events>.ev{zoom:.86;width:100vw;margin-left:auto;margin-right:auto}.cal>*{zoom:.8}}
+@media (min-width:769px){.events{height:calc(84.4vw*.69)}.events>.ev{zoom:.69;width:100vw;margin-left:auto;margin-right:auto}.cal>*{zoom:.8}}
 /* 預約頁整體縮小，左右、上下留白 */
-@media (min-width:769px){.book>.book-in,.book>.bk-hr,.book>.bk-note{zoom:.8;width:100vw;margin-left:auto;margin-right:auto;box-sizing:border-box}.book>.bk-foot{zoom:.8}.book-in{padding-top:6vw}}
+@media (min-width:769px){.book>.book-in,.book>.bk-hr,.book>.bk-note{zoom:.64;width:100vw;margin-left:auto;margin-right:auto;box-sizing:border-box}.book>.bk-foot{zoom:.64}.book-in{padding-top:6vw}}
 .book h2{font-size:2.816vw;font-weight:500;text-align:center;letter-spacing:.05em}
 .bk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4vw;margin-top:4.5vw}
 .bk-card{background:var(--g);border-radius:2.2vw;padding:.8vw .8vw 1.4vw;color:#fff;text-align:left;cursor:pointer;border:.25vw solid transparent;transition:transform .25s,border-color .25s,box-shadow .25s}
