@@ -162,6 +162,9 @@ footer a:hover{color:var(--yellow)}
 .sec.in .side{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv,.sec .side{opacity:1;transform:none;transition:none}.hero h1 span b{transform:none;animation:none}.hero .scroll::after{animation:none}}
 
+/* 整體縮小，左右留白（桌機） */
+@media (min-width:901px){.sec{zoom:.8;width:100vw;margin-left:auto;margin-right:auto;box-sizing:border-box}.cta-end,footer{zoom:.8}}
+
 /* ===== 平板／手機 ===== */
 @media (max-width:900px){
   .top{padding:3vw 4vw}
