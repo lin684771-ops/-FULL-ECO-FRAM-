@@ -367,9 +367,9 @@ footer .r{position:absolute;left:55vw;bottom:3.4vw;font-size:1.1vw}
 .book-in{max-width:100vw;padding:5vw 4vw 0}
 /* 導覽列元件整體縮小 80%；首頁文字與圖示縮小 80% */
 @media (min-width:769px){.logo,.cta,nav{zoom:.8}.menu-btn{transform:scale(.8);transform-origin:50% 0}}
-@media (min-width:1101px){.slide h1{font-size:3.731vw}.slide p{font-size:1.176vw;line-height:1.64vw}.dots button{width:1.2vw;height:1.2vw}.social a{width:3.36vw;height:3.36vw}}
+@media (min-width:1101px){.slide h1{font-size:2.985vw}.slide p{font-size:.941vw;line-height:1.312vw}.slide p{width:34.9vw;top:calc(var(--ty) + 5.4vw)}.dots{top:calc(var(--ty) + 11.6vw)}.dots button{width:.96vw;height:.96vw}.social a{width:2.688vw;height:2.688vw}}
 /* 活動與日曆頁縮小留白（內容縮小置中，區塊底色仍滿版） */
-@media (min-width:769px){.events{height:calc(84.4vw*.69)}.events>.ev{zoom:.69;width:100vw;margin-left:auto;margin-right:auto}.cal>*{zoom:.8}}
+@media (min-width:769px){.events{height:calc(84.4vw*.69)}.events>.ev{zoom:.69;width:calc(100vw/.69);margin-left:0;margin-right:0}.ev.a .txt{left:19.7vw}.ev.c .txt{left:21.7vw}.ev.a .pic,.ev.c .pic{left:94.2vw}.ev.b .txt{left:74.6vw}.ev.b .pic{left:19.1vw}.cal>*{zoom:.8}}
 /* 預約頁整體縮小，左右、上下留白 */
 @media (min-width:769px){.book>.book-in,.book>.bk-hr,.book>.bk-note{zoom:.64;width:100vw;margin-left:auto;margin-right:auto;box-sizing:border-box}.book>.bk-foot{zoom:.64}.book-in{padding-top:6vw}}
 .book h2{font-size:2.816vw;font-weight:500;text-align:center;letter-spacing:.05em}
@@ -944,5 +944,6 @@ const p=v.play();if(p&&p.catch)p.catch(()=>{});})();
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(go)},{passive:true});
   go();
 })();
-</script></body>
+</script><script>document.querySelector(".logo").addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})})</script>
+</body>
 </html>
