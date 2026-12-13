@@ -365,6 +365,9 @@ footer .r{position:absolute;left:55vw;bottom:3.4vw;font-size:1.1vw}
 .book-x{position:fixed;left:3vw;top:1.6vw;z-index:2;display:flex;align-items:center;gap:.6vw;border:0;background:var(--g);color:var(--yellow);font:700 1.3vw inherit;font-family:inherit;padding:.7vw 1.5vw;border-radius:.6vw;cursor:pointer;transition:transform .2s}
 .book-x:hover{transform:translateY(-.2vw)}
 .book-in{max-width:100vw;padding:5vw 4vw 0}
+/* 導覽列元件整體縮小 80%；首頁文字與圖示縮小 80% */
+@media (min-width:769px){.logo,.cta,nav{zoom:.8}.menu-btn{transform:scale(.8);transform-origin:50% 0}}
+@media (min-width:1101px){.slide h1{font-size:3.731vw}.slide p{font-size:1.176vw;line-height:1.64vw}.dots button{width:1.2vw;height:1.2vw}.social a{width:3.36vw;height:3.36vw}}
 /* 活動與日曆頁縮小留白（內容縮小置中，區塊底色仍滿版） */
 @media (min-width:769px){.events{height:calc(84.4vw*.86)}.events>.ev{zoom:.86;width:100vw;margin-left:auto;margin-right:auto}.cal>*{zoom:.8}}
 /* 預約頁整體縮小，左右、上下留白 */
@@ -461,7 +464,7 @@ footer .r{position:absolute;left:55vw;bottom:3.4vw;font-size:1.1vw}
   <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="開啟選單"><span class="burger"><i></i><i></i><i></i></span></button>
   <a class="cta" href="#calendar"><img src="img/老鷹2.png" alt="">預約導覽</a>
   <nav id="menu">
-    <a href="#top">關於我們</a>
+    <a href="about.html">關於我們</a>
     <a href="#visit">參觀資訊</a>
     <a href="#friendly">友善農業</a>
     <a href="#calendar">時節日曆</a>
